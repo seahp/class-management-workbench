@@ -224,7 +224,7 @@ localStorage KEY、IndexedDB 名、内嵌数据全局变量、数据脚本 id �
 - `references/modules.md` — 12 个模块的功能、数据结构、关键函数
 - `references/iteration-rules.md` — 修改该文件的安全纪律（必读）
 - `references/verification.md` — 浏览器验证与量测方法
-- `scripts/smoke.cjs` — **发版闸门**：`node scripts/smoke.cjs 程序.html`，静态+运行时双重扫描（绑定顺序 / 未捕获错误 / 脚本中断 / 全量点击），退出码非 0 不许发版（见 verification.md 1h）
+- `scripts/smoke.cjs` — **发版闸门（仅维护者本机运行，教师的使用路径不触发它）**：`node scripts/smoke.cjs 程序.html`，静态+运行时双重扫描（绑定顺序 / 未捕获错误 / 脚本中断 / 全量点击），退出码非 0 不许发版（见 verification.md 1h；其子进程与求值调用点的复核结论见文末「维护脚本边界与安全复核结论」）
 
 ## 隐私红线
 

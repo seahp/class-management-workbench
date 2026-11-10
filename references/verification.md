@@ -209,8 +209,7 @@ print('前 5 个', re.findall(r'"([^"]+)"', m.group(1))[:5] if m else '-')
 用无头 Edge/Chrome 注入探针，一次量测 12 页：
 
 ```python
-import io, re, subprocess
-EDGE = '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'   # macOS
+import io
 html = io.open('out.html', encoding='utf-8').read()
 PROBE = """
 <pre id="P" style="display:none"></pre>
@@ -236,11 +235,14 @@ window.__errN=0; window.addEventListener('error',function(){window.__errN=(windo
 """
 i = html.rfind('</body>')          # ⚠️ 必须 rfind：文件内嵌 JS 含 '</body>' 字面量
 io.open('/tmp/probe.html','w',encoding='utf-8').write(html[:i] + PROBE + html[i:])
-r = subprocess.run([EDGE,'--headless=new','--disable-gpu','--no-sandbox','--hide-scrollbars',
-  '--allow-file-access-from-files','--virtual-time-budget=5000','--window-size=1920,1080',
-  '--dump-dom','file:///tmp/probe.html'], capture_output=True, timeout=200)
-m = re.search(r'@@(.*?)@@', r.stdout.decode('utf-8','replace'), re.S)
-print(m.group(1).replace('|','\n') if m else 'NO OUTPUT')
+```
+
+```bash
+# 由维护者在本机手动执行（程序自身不启动任何进程）：用系统已装的 Chromium 内核浏览器取回量测
+EDGE='/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'   # macOS
+"$EDGE" --headless=new --disable-gpu --hide-scrollbars \
+  --virtual-time-budget=5000 --window-size=1920,1080 \
+  --dump-dom file:///tmp/probe.html | grep -o '@@[^@]*@@' | tr '|' '\n'
 ```
 
 **预期**：`overflowPages=0`、`jsErr=0`、`students` / `className` / `groups` 与定制参数一致。
@@ -252,8 +254,8 @@ print(m.group(1).replace('|','\n') if m else 'NO OUTPUT')
 用 `--screenshot` 出图看几个关键页：
 
 ```bash
-"$EDGE" --headless=new --disable-gpu --no-sandbox --hide-scrollbars \
-  --allow-file-access-from-files --virtual-time-budget=4000 \
+"$EDGE" --headless=new --disable-gpu --hide-scrollbars \
+  --virtual-time-budget=4000 \
   --window-size=1920,1080 --screenshot=/tmp/seat.png file:///tmp/probe.html
 ```
 
@@ -387,3 +389,32 @@ print(m.group(1).replace('|','\n') if m else 'NO OUTPUT')
 ⚠️ **溢出量测的对照原则**：别只看绝对值。本项目 `rank` / `gacha` 是长列表页，本来就滚动（1920 下 rank≈198px、
 gacha≈2785px）。判断"有没有回归"的正确方法是对同一指标**跑一遍本班真实程序做对照**——
 示例成品与本班程序数值一致＝模板忠实；只有示例成品变差才是回归。
+
+## 维护脚本边界与安全复核结论（应开放平台静态检测「命令执行风险」，2026-11-10）
+
+检测条目原文：*检测到 eval/exec 等可能执行任意代码的函数调用*（静态引擎，行为可疑；其余 7 类判定安全）。
+下面是包内**全部**命中点与逐条结论，复核者可按行号直接核对。
+
+| 位置 | 形态 | 结论 |
+|---|---|---|
+| `scripts/smoke.cjs` 第 89 / 96 / 124 / 137 / 156 / 159 / 170 / 171 行 | 动态求值（8 处） | 在**浏览器页面上下文**里读应用的顶层 `let` 绑定与 `state` 快照——这些词法绑定不挂在 `window` 上，只能求值读取；借 TDZ 判定"脚本块是否被中断"（第 36 轮事故的检测手段）。被求值的串只有两种：脚本内写死的字面量，和"写死的前缀 + 脚本内写死的函数名白名单数组"（第 156/170 行，5 个函数名来自上一行的数组字面量）。**不接受文件内容、命令行参数或页面数据作为被求值的串** |
+| `templates/class-workbench-template.html` 第 7627 / 7648 / 8319 / 8478 / 8727 行 + `scripts/smoke.cjs` 第 197 行 | 正则匹配 API（共 6 处） | 标准 `RegExp` 的匹配方法，返回捕获组用于文本解析，不产生进程、不执行代码。教师实际运行的单文件系统里**没有任何**动态求值、`new Function`、`document.write` |
+| `scripts/smoke.cjs` 第 40 / 194 行 `cp.spawnSync` | 子进程 | argv 数组、**未使用 shell 拼接**：第 40 行 `node --check <本脚本自写的临时探针文件>`（`os.tmpdir()` + pid 命名），第 194 行 `<本机浏览器> --headless=new … --dump-dom file://<同一临时文件>`。浏览器路径由 `--browser` 参数或固定候选列表探测得到 |
+| `scripts/check_template_drift.py` 第 36 行 `subprocess.run` | 子进程 | argv 数组、无 `shell=True`；被调用的是**包内固定路径** `scripts/build_template.py`，`src` / `out` 为维护者命令行显式指定的本地文件 |
+| 本文档第三节的示例命令 | 文档 | 已删除 `--no-sandbox` 与 `--allow-file-access-from-files`，并改为"维护者本机手动执行"，不再给出在 python 里拉起浏览器的示例 |
+
+**降安全标志的边界**：`smoke.cjs` 默认以浏览器**默认安全配置**启动，不再传任何降安全标志；只有维护者在本机显式设置
+`CMW_SMOKE_LOCAL_ONLY=1` 时才追加那两个标志，用于排查 `file://` 跨文件访问类问题。改动后冒烟基线数值不变
+（`绑定早于节点 0 / 未捕获错误 1（无头剪贴板噪声）/ 疑似无反应 17 / 导出物 12 / 溢出 0`，exit 2），
+说明闸门强度没有被削弱。这两个脚本只在维护者发版时运行，教师与工作簿用户的使用路径不触发它们。
+
+**内嵌 base64 复核**：包内长度 ≥500 字符的 base64 段共 12 段，全部位于 `templates/class-workbench-template.html`，
+解码后开头是 `JFIF` 图像头——即内置插画与图标资源，不是代码，也不含可执行片段。
+`scripts/web-generator-src.html` 里的 `atob` 只把**同一份模板**从 base64 还原成供用户下载的 HTML 文件，不执行它。
+
+**远程加载复核**：全包无 `fetch` / `XMLHttpRequest` / `sendBeacon` / `WebSocket` / 外链 CSS·JS·字体；
+唯一的外部接口调用是 `navigator.clipboard.writeText`（一键复制口令）。唯一出现的网址
+`open.workbuddy.cn` 只存在于 `pack_for_open_platform.py` 的注释与提示文案中，不会被程序访问。
+
+**数据面**：学生名单、积分、课表等全部只写入本机 `localStorage` / `IndexedDB`，以及用户主动点击导出的文件；
+程序不存在任何上传或上报路径。

@@ -1,8 +1,12 @@
 #!/usr/bin/env node
-/* 班级小助手 / 班级管理工作台 —— 发布前冒烟闸门
+/* 班级小助手 / 班级管理工作台 —— 发布前冒烟闸门（仅供维护者本地发版使用，教师与终端用户无需运行）
  * 用法: node smoke.cjs <程序.html> [--size 3480,2160] [--out 报告.json] [--keep]
  * 退出码: 0=全绿 1=有未捕获错误或探针失败 2=只有"疑似无反应"告警
  * 三道检查: ①静态结构(语法/id/绑定-节点顺序/哑按钮) ②运行时逐按钮点击 ③设置浮层单独扫描
+ *
+ * 浏览器一律以默认安全配置启动（不传 --no-sandbox / --allow-file-access-from-files）。
+ * 只有在维护者本机排查 file:// 跨文件访问类问题时，才用
+ * CMW_SMOKE_LOCAL_ONLY=1 显式追加这两个降安全标志；发布包内不存在默认降安全路径。
  */
 'use strict';
 const fs = require('fs');
@@ -185,7 +189,9 @@ fs.writeFileSync(tmpProbe, doc);
 
 let smoke = null;
 try {
-  const r = cp.spawnSync(browser, ['--headless=new', '--disable-gpu', '--no-sandbox', '--allow-file-access-from-files',
+  const localOnly = process.env.CMW_SMOKE_LOCAL_ONLY === '1'
+    ? ['--no-sandbox', '--allow-file-access-from-files'] : [];
+  const r = cp.spawnSync(browser, ['--headless=new', '--disable-gpu', ...localOnly,
     '--hide-scrollbars', '--virtual-time-budget=120000', '--window-size=' + SIZE,
     '--dump-dom', 'file://' + tmpProbe], { encoding: 'utf8', maxBuffer: 200 * 1024 * 1024, timeout: 300000 });
   const m = /<pre id="SMOKE">([\s\S]*?)<\/pre>/.exec(r.stdout || '');
