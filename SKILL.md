@@ -119,6 +119,8 @@ python3 ~/.workbuddy/skills/class-management-workbench/scripts/customize.py \
   三条铁律：内嵌数据脚本要插在 **`<body>` 之后**（否则 `load()` 读不到）；
   剥离旧注入**必须用 DOM 节点删除，不能用文本正则**（会删掉程序自身代码）；
   写盘前先自检生成内容，不合法就拒绝写。
+- **动手前先过 `iteration-rules.md` 第二十节「小学生课堂适配红线」**：识字量、触控尺寸（大屏 ≥60px）、学生侧零输入、一屏一任务、即时反馈、奖励不氪不无底洞、不羞辱、离线不采集——这八条是产品定位的硬约束，不满足就不算功能完成
+- **出门前过 `iteration-rules.md` 第十九节「发版与安全送检纪律」**：改包内文件必须重打包并复扫解包结果、复核文档不写字面量调用式、维护脚本默认不带降安全开关、行号表格要同步、技能目录覆盖仓库 `SKILL.md` 只能定点编辑
 
 ## 同步维护者自己的模板（可选）
 
@@ -222,7 +224,7 @@ localStorage KEY、IndexedDB 名、内嵌数据全局变量、数据脚本 id �
 - `scripts/check_desensitization.py` — **脱敏闸门**：扫描发布目录里的真实姓名与本地路径（含 base64 内嵌模板），命中即非 0 退出。`--program 班级小助手.html 目录…`；名单从程序读取，禁忌词另存 `desensitization.local.json`（不提交）
 - `references/customize-params.md` — 脚本参数与名单/课表格式
 - `references/modules.md` — 12 个模块的功能、数据结构、关键函数
-- `references/iteration-rules.md` — 修改该文件的安全纪律（必读）
+- `references/iteration-rules.md` — 修改该文件的安全纪律（必读）。其中**第十九节＝发版与安全送检纪律**（改包内文件必须重打包+复扫、文档别写字面量调用、维护脚本默认安全、仓库同步与推送的坑），**第二十节＝小学生课堂适配红线**（识字量 / 触控尺寸 / 学生侧零输入 / 一屏一任务 / 即时反馈 / 奖励不可氪不可永远抽不到 / 不羞辱 / 数据与内容安全）
 - `references/verification.md` — 浏览器验证与量测方法
 - `scripts/smoke.cjs` — **发版闸门（仅维护者本机运行，教师的使用路径不触发它）**：`node scripts/smoke.cjs 程序.html`，静态+运行时双重扫描（绑定顺序 / 未捕获错误 / 脚本中断 / 全量点击），退出码非 0 不许发版（见 verification.md 1h；其子进程与求值调用点的复核结论见文末「维护脚本边界与安全复核结论」）
 
