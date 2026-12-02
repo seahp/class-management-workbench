@@ -5,27 +5,25 @@ display_name: 班级管理工作台生成器
 display_name_en: Classroom Management Workbench Generator
 displayName: 班级管理工作台生成器
 displayNameEn: Classroom Management Workbench Generator
-description: 为中小学班主任生成一套「班级管理工作台」单文件离线 HTML——含座位表、积分榜、小组竞赛、值日、课表、作业、古诗诵读、口算/竖式/脱式练习、英语单词记忆、随机点名与倒计时、排行榜、抽卡共 12 个模块，适配教室触摸大屏（希沃一体机等）。当用户说「做个班级小助手 / 班级管理工具 / 班级工作台」「给我班做一个座位表+积分+值日的工具」「要一个能排座位、加分、倒计时的网页」，或需要为某个具体班级（如「三年级二班 38 人」）定制班级管理页面时使用；也适用于在已有的班级小助手 HTML 上迭代修改功能。
+description: 为中小学班主任生成一套「班级管理工作台」单文件离线 HTML——含座位表、积分榜、小组竞赛、值日、课表、作业、古诗诵读、口算/竖式/脱式练习、英语单词记忆、随机点名与倒计时、排行榜、抽卡共 12 个模块，适配教室交互一体机（3480×2160，触摸）。当用户说「做个班级小助手 / 班级管理工具 / 班级工作台」「给我班做一个座位表+积分+值日的工具」「要一个能排座位、加分、倒计时的网页」，或需要为某个具体班级（如「三年级二班 38 人」）定制班级管理页面时使用；也适用于在已有的班级小助手 HTML 上迭代修改功能。
 description_zh: 面向中小学班主任：三条路都能拿到一份双击即用的单文件离线班级管理工作台（座位、积分、竞赛、值日、课表、作业、诵读、计算、单词、工具、排行、抽卡共 12 模块）——① 让 AI 按班级信息直接生成；② 老师自己在「网页版生成器」填三步生成（零安装）；③ 直接用「空白班」文件在设置里贴名单。内置动物头像等级系统与 3480px 教室大屏适配；程序内含「❓遇到问题」通俗问答，并教老师用「绑定程序文件」防止教室还原卡清数据。
 description_en: For primary and secondary homeroom teachers, generate a ready-to-use single-file offline classroom management workbench (seating chart, points, group competition, duty roster, timetable, homework, poetry recitation, math drills, English vocabulary, random picker and countdown, leaderboard, reward cards, plus a v2.0 animal-avatar level system with 12 hand-drawn watercolor pets, star-to-level-up progression with unlimited Lv, and unified 1.8x big-screen scaling for 3480px touch displays) from a few class details, verify it in a real browser, deliver it, and teach the file-binding trick that survives classroom restore cards.
 category: education
 summary: 一键生成班主任专用单文件离线工作台：座位表、积分榜、小组竞赛、值日、课表、作业、古诗、口算、单词卡、抽卡共 12 个模块，适配教室触摸大屏；界面支持中英文切换
 tags: [班级管理, 班主任, 座位表, 积分, 值日, 课表, 教室大屏, 教师工具, 单文件HTML, 离线, 双语]
 homepage: https://github.com/seahp/class-management-workbench
-version: 2.5.0
+version: 2.6.0
 author: 粉笔与代码
 ---
 
 # 教师班级管理工作台
 
-> **获取方式**（两处内容一致，任选其一）：
-> · **GitHub（源码 / 完整仓库）**：https://github.com/seahp/class-management-workbench
-> · **SkillHub（技能商店，一键安装）**：https://skillhub.cn/skills/class-management-workbench
->   `skillhub install class-management-workbench --namespace user_1db801dd`
+> **获取方式**：本仓库即完整源码与发布页 —— https://github.com/seahp/class-management-workbench
+> 技能说明见本文件；脚本、脱敏模板、网页版生成器都在仓库里。
 
 ## 用途
 
-给班主任产出一份**单文件离线 HTML**（双击即用、无需联网、数据存本机浏览器），把班级日常管理的核心场景装进一个页面：座位、积分、小组竞赛、值日、课表、作业、诵读、计算、单词、工具、排行、抽卡。面向**教室触摸大屏**（希沃一体机等）设计：一屏不翻动、按钮够大、可触摸拖拽。
+给班主任产出一份**单文件离线 HTML**（双击即用、无需联网、数据存本机浏览器），把班级日常管理的核心场景装进一个页面：座位、积分、小组竞赛、值日、课表、作业、诵读、计算、单词、工具、排行、抽卡。面向**教室交互一体机（3480×2160，触摸）**设计：一屏不翻动、按钮够大、可触摸拖拽。
 
 ## 三种用法（先问老师会不会用命令行，再选路）
 
@@ -75,7 +73,7 @@ author: 粉笔与代码
 ### 第 2 步：生成（AI 路线用脚本；自己动手的老师走网页版生成器）
 
 ```bash
-python3 ~/.workbuddy/skills/class-management-workbench/scripts/customize.py \
+python3 scripts/customize.py \
   --class-name "三年级二班" \
   --names-file /path/roster.txt \
   --cols 6 \
@@ -127,13 +125,31 @@ python3 ~/.workbuddy/skills/class-management-workbench/scripts/customize.py \
 若把本地在用的「班级小助手」当母版更新技能模板，**不要手工改模板**，跑脱敏脚本：
 
 ```bash
-python3 ~/.workbuddy/skills/class-management-workbench/scripts/build_template.py \
+python3 scripts/build_template.py \
   "/path/你的班级小助手.html"
 ```
 
-脚本做 8 项脱敏并自检（真实名单 → 40 个占位名；真实课表 → 中性示例；设置③ 示例姓名 → 张明/李红/王芳；
+脚本做 12 项脱敏并自检（真实名单 → 40 个占位名；真实课表 → 中性示例；设置③ 示例姓名 → 张明/李红/王芳；
 localStorage KEY、IndexedDB 名、内嵌数据全局变量、数据脚本 id 全部改为 `class_helper_v1` / `__CLASS_*` 系），
 最后校验 customize.py 依赖的锚点是否齐全。**任何一项未命中就报错退出**，不会产出半成品模板。
+
+## 2.6.0 更新（2026-12-02）· 作业页按内容分行高 + 往日作业独立页 + 竞赛页点击切换
+
+1. 📚 **作业页四象限按内容自动分行高**：此前四格永远各占一半，语文写满 6 条会被挤到 25px 字号、数学只有 1 条却空着一大片。现在 `layoutHwQuad()` 先量每格**真实内容高度**再分配行高 —— 整行两科全空则该行收成「表头 + 3 行字」的最小高度，两行都有作业则按需要量比例分。实测 1920 屏语文字号 25→36、3480 屏语文可用高度 662→1036px（+56%），四格总高恒等于容器，调字号不会撑破页面
+   - ⚠⚠ **绝对不要给 `grid-template-rows` 加 transition**：`1fr`↔`px` 属 flex 单位与长度互转，Chromium 插值不了，动画会**永久卡在起始值**（内联样式写对了、`getComputedStyle` 永远是旧值），排查时极易误判成"函数没跑到"
+   - ⚠ **真实内容高度不能用 `scrollHeight` 直接量**（它恒 ≥ `clientHeight`，短内容永远量不出真值）：要先把框压到 `height:1px; flex:0 0 auto; overflow:hidden` 量完再还原
+   - 打字时只让「光标所在那一行」变高（`growOnly`），且**必须认行** —— 一律锁死第一行会导致在英语框里打字永不让位
+2. 📖 **往日作业独立成页**：作业页下方那一片历史记录取消，改为顶栏 `📖 往日作业` 按钮进独立页（`#tab-hwhist`，第 13 个 section）。倒序排列、按学科分色标签、关键词搜索、单天删除
+3. ✅ **竞赛页点名字＝切换色条**：已做该项再点一次就撤销，未做则加上 —— 点错名学生不必先切任务再取消。
+   - ⚠ `revokePK` 必须**精确撤「该生 + 该项」**，不能复用 `unlightCell`（那撤的是"该生最近一条"）：学生先做语文再做数学，此刻选中语文，要撤的就该是语文那条
+   - ⚠ 扣分一律用 `log.dPts`（加时的分值），**不能用 `t.pts` 现值** —— 中途改过分值的话按现值扣会多扣
+4. ⚖️ **改任务分值＝不追溯**：只影响之后新点的同学，已经点亮的仍按当时分值（撤销也按当时扣，因为扣的一直是 `log.dPts`）。提示文案同步改成实话；同分时提示「仍是 +N，未改动」
+   - ⚠ 原提示写「已点亮的 N 人会按新分值重算」但**代码只数了人数、一分都没重算** —— 提示在骗人。要不要追溯是产品决策，别自作主张改成"真重算"（会背后改掉已口头表扬过的分数）
+5. 🛠 **两处大屏显示缺陷**：
+   - **值日表被班级岗裁掉周五/周四**：`.duty-grid` 原本 `min-height:0`，被 flex 压扁后 `overflow:hidden` 直接裁掉，外层 `overflow-y:auto` 救不回来 → 改 `min-height:min-content`
+   - **班级岗卡片截断学生姓名**：`.duty-pos-list` 原写死列数，`.dp .who` 带 `text-overflow:ellipsis`，列一窄姓名就被吃掉（比字小更严重）→ 改 `auto-fill + minmax(calc(320px*var(--fs)),1fr)` 自适应列宽
+6. 📏 **竞赛页色条高度补齐大屏倍率**：`.pk-bar` 原为 `clamp(14px,1.5vw,26px)`，**漏乘 `var(--fs)`** —— 3480 屏行高 271px 而色条只有 26px（10%），比旁边的姓还细，5 米外看不见。改 `calc(26px*var(--fs))`
+7. 🔐 **脱敏映射补 5 项**：外置数据文件夹库名、快照库名、快照兜底键、定点备份去重键、目录选择器 id —— 这 5 个 v2.x 新增的存储标识符原先不在 `legacy_ids.json` 里，会让 `build_template.py` 自检报"残留学校缩写"。**同批把 `expect` 命中次数更新到最新**（localStorage 主键因派生备份键增多，从 2 次涨到 15 次）
 
 ## 2.5.0 更新（2026-11-10）· 一处脚本中断导致多按钮集体失效 + 抽卡概率回归
 
@@ -153,7 +169,7 @@ localStorage KEY、IndexedDB 名、内嵌数据全局变量、数据脚本 id �
 - 🎲 **抽卡概率回归「只看稀有度」的偏态长尾**：原先积分等级会**改写概率**——`gachaFloor()` 按等级发"保底档"，等级越高的学生 N/R 卡被一路顶成 SR，实测 Lv21 学生 SR+ 高达 98%、几乎抽不到 N 卡，与"越稀有越难抽"相反。现在删掉 `gachaFloor`/`applyFloor`，每次抽都按 `rarityWeight`（N 60 / R 27 / SR 10 / SSR 3）加权，**与各人等级无关**（800 抽 × Lv1/3/5/21 实测 SR+ 极差仅 1.6 个百分点，四档仍单调递减）
 - ⚡ **保底改成与等级无关的「软保底」**：`state.pity[学生id]` 只记录**连黑次数**，连续 9 次没出 SR 及以上 → 第 10 次必出 SR/SSR（全班公共池记在 `-1`），十连仍保留"最多 1 张 SSR"上限。**Why:** 孩子连黑十几次会直接放弃抽卡，体验需要兜底，但兜底不能靠"等级高就发好卡"这种惩罚努力的反向激励。**How to apply:** 计数器跟着 `save()` 与换机包走，老存档缺 `state.pity` 时由 `draw()` 惰性补齐（首启/迁移两条路都要跑）；要调"兜底快慢"只改 `GACHA_PITY_SR`
 - 👀 **概率写在明面上**：抽卡页信息条原来那枚 `⚡ 保底 SR SSR`（描述的是已经不存在的机制）换成 `⚡ 概率 N 56% R 32% SR 9.4% SSR 2.0%`，由 `rarityWeight` 实时算出——改权重不用改文案；旁边一枚 `⚡ 连黑 8/9 · 再抽 2 次必出 SR`，只剩 2 次时红底高亮，悬浮说明写明"与积分等级无关"
-- 🕵️ **新增脱敏闸门 `scripts/check_desensitization.py`**：发版前扫描发布目录里的真实学生/学校/老师姓名与本地路径（`/Users/<真实名>/`、`/Volumes/<真实名>/`、`C:\Users\<真实名>\`），并**解开网页版生成器里的 base64 模板**一起扫；命中即退出码 1，**不许发布**。名单直接从程序的 `STUDENT_NAMES` 读取（脚本自身不带名单），额外禁忌词放 `scripts/desensitization.local.json`（已进 `.gitignore`，不要提交）。**Why:** 本轮排查发现已公开的 GitHub 仓库里 `templates/class-workbench-template.html` 被误换成了**未脱敏的本班程序**（含 34 个真实学生姓名），而此前 5 条发版命令全都查不出来——它只测功能，不测隐私。**How to apply:** 发版命令由 5 条增至 6 条，脱敏扫描必须**先于**冒烟与等价性通过
+- 🕵️ **新增脱敏闸门 `scripts/check_desensitization.py`**：发版前扫描发布目录里的真实学生/学校/老师姓名与本地路径（`/Users/<真实名>/`、`/Volumes/<真实名>/`、`C:\Users\<真实名>\`），并**解开网页版生成器里的 base64 模板**一起扫；命中即退出码 1，**不许发布**。名单直接从程序的 `STUDENT_NAMES` 读取（脚本自身不带名单），额外禁忌词放 `scripts/desensitization.local.json`（已进 `.gitignore`，不要提交）。**Why:** 本轮排查发现已公开的发布仓库里 `templates/class-workbench-template.html` 被误换成了**未脱敏的本班程序**（含 34 个真实学生姓名），而此前 5 条发版命令全都查不出来——它只测功能，不测隐私。**How to apply:** 发版命令由 5 条增至 6 条，脱敏扫描必须**先于**冒烟与等价性通过
 - 🔑 **存储标识符里的校名缩写全部清出发布物**：母版程序的 localStorage 键名、两个 IndexedDB 库名、sessionStorage 标记、内嵌数据 `<script>` 的 id 与 `window.__×××_EMBEDDED_STATE__` 等 5 个全局变量前缀，历史上都带本校缩写；而 `build_template.py` 的「历史标识符替换」一步在 `scripts/legacy_ids.json` **缺失时只会静默跳过**，于是这些缩写着连续几个版本原样出门（v2.4.0 的已上架包里就有）。现在：① 建好本机专用（不入库）的 `scripts/legacy_ids.json`，7 条映射一次替换 42 处；② 跨版本读取的前缀改成字符类 `[A-Z]{2,12}`（不再硬编码缩写，`parseMigPack` 与换机包识别同步改）；③ 脱敏闸门把缩写列为西文禁词（先抹 base64 噪声再按标识符边界匹配，避免在头像图片的随机字符里假命中）。**本机程序一个键名都没改**——改了会丢本班数据与已绑定的文件句柄，脱敏只发生在生成模板时
 
 ## 2.3.1 更新（2026-10-15）· 英文界面质量完善
@@ -232,7 +248,7 @@ localStorage KEY、IndexedDB 名、内嵌数据全局变量、数据脚本 id �
 
 - 模板与技能包内**不得出现任何真实学生姓名、学校名、教师姓名**
 - **发版前必须跑 `python3 scripts/check_desensitization.py --program 班级小助手.html <发布目录…>`，0 命中才允许出门**（它同时扫 base64 内嵌模板；命中即 exit 1）
-- `scripts/desensitization.local.json`（本机禁忌词清单）**不入库、不进包**；`_skillhub_meta.json`、`scripts/legacy_ids.json` 同理
+- `scripts/desensitization.local.json`（本机禁忌词清单）**不入库、不进包**；本机上传元数据、`scripts/legacy_ids.json` 同理
 - 分发给其他老师前，确认名单已替换、localStorage/全局变量名不含学校缩写
 - 老师自己的名单只存在他本机浏览器里，不外传
 - ⚠️ 真实姓名一旦被提交进公开仓库，**覆盖文件不等于撤回**——历史提交仍然可见，需改写历史 + 强推，且要先征得用户同意

@@ -78,6 +78,24 @@ def load_legacy_ids():
     return {'subs': subs, 'forbid': forbid}
 
 
+COMMENT_RE = re.compile(r'/\*[\s\S]*?\*/|(?<![:"\'/])//[^\n]*')
+
+
+def scrub_names_in_comments(text, real_names):
+    """只在 JS 注释区域里把真实学生姓名换成「某生」，返回 (新文本, 替换次数)。"""
+    hits = [0]
+
+    def fix(m):
+        t = m.group(0)
+        for nm in real_names:
+            if nm and nm in t:
+                hits[0] += t.count(nm)
+                t = t.replace(nm, '某生')
+        return t
+
+    return COMMENT_RE.sub(fix, text), hits[0]
+
+
 def main():
     ap = argparse.ArgumentParser(description='把真实程序脱敏成技能模板')
     ap.add_argument('src', help='源程序 html 路径')
@@ -88,9 +106,12 @@ def main():
     print('源文件：%s（%.1f KB）' % (args.src, len(s.encode('utf-8')) / 1024))
 
     # ---------- 1. 学生名单 ----------
-    m = re.search(r'const STUDENT_NAMES\s*=\s*\[[^\]]*\];', s)
+    m = re.search(r'const STUDENT_NAMES\s*=\s*\[([^\]]*)\];', s)
     if not m:
         sys.exit('✗ 未找到 STUDENT_NAMES')
+    #: 真实名单先留一份，后面清洗注释与兜底自检要用
+    REAL_NAMES = [x.strip().strip('"').strip("'")
+                  for x in m.group(1).split(',') if x.strip()]
     names = ['学生%02d' % (i + 1) for i in range(PLACEHOLDER_COUNT)]
     s = s.replace(m.group(0), 'const STUDENT_NAMES = [%s];' % ','.join('"%s"' % n for n in names), 1)
     print('  ✓ STUDENT_NAMES → %d 个占位名' % PLACEHOLDER_COUNT)
@@ -125,6 +146,16 @@ def main():
     for it in legacy['subs']:
         s = sub_all(s, it['old'], it['new'], it.get('tag') or it['old'], it.get('expect'))
 
+    # ---------- 4b. 注释里的真实学生姓名 ----------
+    # 真事故：某次修 bug 时在注释里写了「第 6 行「张三(4组)」跑到第 1 列」这种对照，
+    # 而脱敏只换 STUDENT_NAMES 数组、不碰注释 → 两个真实姓名跟着模板上了公开仓库。
+    # 只清洗注释区域（不动古诗/课表/字典等正文），避免误伤内容。
+    s, n_cmt = scrub_names_in_comments(s, REAL_NAMES)
+    if n_cmt:
+        print('  ✓ 注释里的真实姓名 → 某生（%d 处）' % n_cmt)
+    else:
+        print('  ⓘ 注释里没有真实姓名')
+
     # ---------- 5. 自检：不得残留历史标识符 ----------
     for it in legacy['forbid']:
         if re.search(it['pat'], s):
@@ -145,6 +176,16 @@ def main():
         if a not in s:
             sys.exit('✗ 锚点缺失（customize.py 会失败）：%s' % a)
     print('  ✓ 锚点齐全（定制脚本可用）')
+
+    # ---------- 7. 自检：真实学生姓名零残留（全文扫，不限注释） ----------
+    left = [nm for nm in REAL_NAMES if nm and nm in s]
+    if left:
+        for nm in left[:3]:
+            i = s.find(nm)
+            print('     命中：%s ← ...%s...'
+                  % (nm, s[max(0, i - 60):i + 40].replace('\n', '\\n')))
+        sys.exit('✗ 自检未通过：模板里还残留 %d 个真实学生姓名' % len(left))
+    print('  ✓ 自检：%d 个真实学生姓名零残留' % len(REAL_NAMES))
 
     out = os.path.abspath(os.path.expanduser(args.out))
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)

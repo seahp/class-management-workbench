@@ -123,8 +123,8 @@ print(len(s.encode('utf-8')), h)"
 ### 1g. 技能包发布前检查（2026-10-14 新增）
 
 - **包内文件名必须全 ASCII**：`zip` 命令在 macOS 上不会给中文文件名打 UTF-8 标志位，Windows 解压会变乱码（实测 `references/faq-给老师.md` → `faq-τ╗ÖΦÇüσ╕ê.md`）。中文显示名写进 SKILL.md 说明即可，文件名用英文
-- **本地专用文件不能进包**：`scripts/legacy_ids.json`（本机历史标识符映射）、`scripts/desensitization.local.json`（本机禁忌词清单）、`_skillhub_meta.json`（含本地路径）三份文件都**不入库、不进包**；
-  `pack_for_open_platform.py` 的 `SKIP_NAMES` 已列全，手工 `zip` 时要用 `-x` 排除。仓库与包内只放 `.example` 版本
+- **本地专用文件不能进包**：`scripts/legacy_ids.json`（本机历史标识符映射）、`scripts/desensitization.local.json`（本机禁忌词清单）、本机上传元数据（文件名见 `.gitignore`，含本地路径）三份文件都**不入库、不进包**；
+  `pack_skill.py` 的 `SKIP_FILES` / `SKIP_SUFFIX` 已列全，手工 `zip` 时要用 `-x` 排除。仓库与包内只放 `.example` 版本
 - **体积 ≤3MB**：加了大文件后要复测（当前 2.2.0：原始 3.2MB → 压缩 1.57MB）
 - **解压后跑一遍端到端**：从 zip 解出 → `customize.py` 生成 → 浏览器冒烟（12 页零溢出 + 关键功能）
 
@@ -372,10 +372,10 @@ EDGE='/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'   # macOS
 2. **真实姓名与本地路径全量扫**：`python3 scripts/check_desensitization.py --program <真实程序.html> <发布目录…>`，
    必须 0 命中（exit 0）。脚本名单**直接从程序的 `STUDENT_NAMES` 读取**（所以脚本本身可以公开、不含任何真实姓名），
    额外禁忌词放 `scripts/desensitization.local.json`（学校名/班级名/盘符目录名等，**不入库**）；
-   扫描时会**解开 `web-generator.html` 里的 base64 内嵌模板**一起查，并跳过 `legacy_ids.json`、`_skillhub_meta.json`
+   扫描时会**解开 `web-generator.html` 里的 base64 内嵌模板**一起查，并跳过 `legacy_ids.json`、本机上传元数据
    等本机专用文件。命中就 exit 1，**不许发布**。
 
-   ⚠️ **这条闸门是 2026-11-10 用一次真实事故换来的**：已公开的 GitHub 仓库里
+   ⚠️ **这条闸门是 2026-11-10 用一次真实事故换来的**：已公开的发布仓库里
    `templates/class-workbench-template.html` 在某次同步时被误换成**未脱敏的本班程序**，
    34 个真实学生姓名因此在公开仓库里躺了若干版本，而当时那套发版命令（只测功能与一致性）**全绿**。
    教训：**功能闸门测不出隐私泄漏**——隐私必须单独一条、并且放在最前面。
@@ -413,8 +413,8 @@ gacha≈2785px）。判断"有没有回归"的正确方法是对同一指标**�
 `scripts/web-generator-src.html` 里的 `atob` 只把**同一份模板**从 base64 还原成供用户下载的 HTML 文件，不执行它。
 
 **远程加载复核**：全包无 `fetch` / `XMLHttpRequest` / `sendBeacon` / `WebSocket` / 外链 CSS·JS·字体；
-唯一的外部接口调用是 `navigator.clipboard.writeText`（一键复制口令）。唯一出现的网址
-`open.workbuddy.cn` 只存在于 `pack_for_open_platform.py` 的注释与提示文案中，不会被程序访问。
+唯一的外部接口调用是 `navigator.clipboard.writeText`（一键复制口令）。唯一出现的网址是发布仓库自带的在线版地址，只在页面链接里出现，
+不会被程序访问。
 
 **数据面**：学生名单、积分、课表等全部只写入本机 `localStorage` / `IndexedDB`，以及用户主动点击导出的文件；
 程序不存在任何上传或上报路径。

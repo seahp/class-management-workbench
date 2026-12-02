@@ -25,7 +25,7 @@
 | 🏁 Team contest | Auto-grouped by seating column, tap to complete tasks, launch a rocket when a team finishes 🚀 |
 | 🧹 Duty roster | Rotating duty posts, class posts, teacher adjustments |
 | 📅 Timetable | Summer / winter schedules, paste-a-table import, school rhymes |
-| 📝 Homework | Four subject quadrants, per-subject font size (readable from 5 m away) |
+| 📝 Homework | Four subject quadrants, per-subject font size (readable from 5 m away), row heights auto-fitted to content; a separate **📖 Past homework** page for review |
 | 📜 Recitation | Built-in poem library, today's reading, random pick |
 | 🧮 Math drills | Mental / vertical / mixed practice, custom question bank, exact division only |
 | 📚 Vocabulary | Built-in word bank, spaced-repetition review, colour-coded flashcards |
@@ -42,7 +42,7 @@
 |---|---|---|
 | 🌐 **Web generator** (zero install) | Teachers who don't want to install anything | Open the **[online version](https://seahp.github.io/class-management-workbench/)** or `docs/index.html` → fill in class name / student list / group count → Generate → download. Runs entirely in the browser |
 | 📄 **Ready-to-use file** (simplest) | Teachers who just want it working now | Download [`examples/班级小助手-通用版.html`](examples/班级小助手-通用版.html) → double-click → ⚙ Settings → ③ paste your student list |
-| 🤖 **AI assistant** | Teachers who have an AI assistant | `skillhub install class-management-workbench --namespace user_1db801dd` · [SkillHub page](https://skillhub.cn/skills/class-management-workbench) → ask the AI for a workbench |
+| 🤖 **AI assistant** | Teachers who have an AI assistant | Hand this repository to a skill-capable AI assistant (it reads `SKILL.md`) → ask it for a workbench |
 | 🧑‍💻 **Source / development** | Developers | `git clone https://github.com/seahp/class-management-workbench.git` and use `scripts/customize.py` |
 
 > All four routes produce identical files — the web generator and the Python script are verified to be **byte-for-byte identical** in output.
@@ -105,6 +105,7 @@ Fonts scale with screen width (×1.8 above 2400 px), and homework font size is a
 
 ## Changelog
 
+- **v2.6.0** — Homework page **auto-fits the four quadrants to their content** (an empty subject row shrinks so the busy subject gets the space — up to +56% usable height in testing) plus a new **📖 Past homework page** (reverse-chronological, colour-coded, searchable, per-day delete); competition page **click-a-name toggles** the point (click a wrong name again to undo, no need to cancel the task first) and the point bar now scales with the big-screen factor (it was only 26 px on a 3480 display); changing a task value is now **non-retroactive** (already-lit students keep their original value, and the hint text finally says so); fixed the **duty roster being clipped by class posts** and **student names being truncated on class-post cards**; desensitisation now covers 5 newly added storage identifiers
 - **v2.5.0** — Fixed a script-abort defect that silently disabled **many buttons at once** (files generated with 2.4.0 / 2.4.1 are affected — please regenerate); card-draw odds now follow a **rarity-only skewed long tail** independent of a student's point level, with a level-independent soft pity (9 SR-less draws in a row → the 10th guarantees SR+) and the real percentages shown on the page; the competition page gained a **round status badge** (not started / today +N · total / stale-score warning); the privilege bag now fits 12 cards per row and scrolls to the end; English UI completed for the card page (967 dictionary entries + 109 pattern rules); three new release gates for template drift, translation drift and desensitisation
 - **v2.4.1** — Re-packaged: ships ready-to-run HTML files (blank class + web generator), no scripting required
 - **v2.4.0** — Fixed 16 null-reference bugs; added the auto-refresh warning; seating spacing, one-tap duty points with frosted-glass animation, recitation spacing and other UI polish

@@ -282,9 +282,9 @@
     border:3px solid var(--line);border-radius:16px;padding:clamp(5px,0.5vw,10px);background:#fff;}
   .seat-gcol .gcol-tag{flex:0 0 auto;text-align:center;font-weight:bold;font-size:clamp(11px,0.95vw,calc(16px*var(--fs)));
     border-radius:9px;padding:2px 4px;color:#fff;letter-spacing:1px;}
-  .seat-gcol .gcol-seats{flex:1 1 auto;min-height:0;display:grid;gap:clamp(5px,0.5vw,10px);}
+  .seat-gcol .gcol-seats{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(5px,0.5vw,10px);}
   .seat{
-    width:100%;height:100%;min-height:clamp(46px,7.2vh,110px);aspect-ratio:auto;display:flex;align-items:center;justify-content:center;
+    width:100%;height:100%;min-height:0;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;
     border:2.5px solid var(--line);border-radius:14px;background:#fffdf7;
     font-size:clamp(17px,1.7vw,calc(28px*var(--fs)));font-weight:bold;cursor:grab;position:relative;text-align:center;
     padding:4px;line-height:1.15;
@@ -327,9 +327,89 @@
   .hw-fsbar input[type=checkbox]{width:calc(15px*var(--fs));height:calc(15px*var(--fs));accent-color:var(--accent);margin:0;}
   textarea.hw{width:100%;min-height:120px;font-family:inherit;font-size:calc(var(--hwfs,36)*1px*var(--fs));
     border:2px solid var(--line);border-radius:12px;padding:10px;background:#fffef9;resize:vertical;}
+  /* ===== 定点备份状态（2026-11-24） ===== */
+  #pointHint.on{color:#1f8a4c;font-weight:600;}
+  #pointHint.wait{color:#b8860b;font-weight:600;}
+  #pointHint.off{color:#a09888;}
+  #pointHint.bad{color:#c0392b;font-weight:600;}
+  /* ===== 数据自检面板（2026-11-24） ===== */
+  .heal-card{border:2px solid #e3ddcf;border-radius:13px;background:#fffdf7;padding:12px 14px;margin:8px 0;}
+  .heal-loading{color:#a09888;font-size:13.5px;padding:8px 2px;}
+  .heal-head{border-radius:11px;padding:11px 13px;margin-bottom:10px;}
+  .heal-head.heal-ok{background:#e8f5ec;border:1.5px solid #b7dfc4;}
+  .heal-head.heal-warn{background:#fff8e1;border:1.5px solid #ffe082;}
+  .heal-head.heal-bad{background:#fdecea;border:1.5px solid #f5c6c2;}
+  .heal-title{font-weight:800;font-size:15px;margin-bottom:6px;}
+  .heal-metrics{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#5b5346;}
+  .heal-metrics b{font-size:15px;}
+  .heal-issues{display:flex;flex-direction:column;gap:7px;margin-bottom:10px;}
+  .heal-issue{border-radius:9px;padding:8px 11px;font-size:13px;line-height:1.65;}
+  .heal-issue.bad{background:#fdecea;border-left:4px solid #c0392b;}
+  .heal-issue.warn{background:#fff8e1;border-left:4px solid #e8a33d;}
+  .heal-issue .hi-txt{font-weight:600;color:#3a352d;}
+  .heal-issue .hi-hint{color:#8a8175;font-size:12.5px;margin-top:2px;}
+  .heal-ok-note{color:#1f8a4c;font-size:13px;background:#e8f5ec;border-radius:9px;padding:9px 12px;margin-bottom:8px;}
+  .heal-snaps-title{font-size:13.5px;font-weight:700;color:#6d6559;margin:12px 0 6px;padding-top:8px;border-top:1px dashed #e3ddcf;}
+  .heal-empty{color:#a09888;font-size:12.5px;padding:4px 2px;}
+  .heal-snaps{display:flex;flex-wrap:wrap;gap:7px;}
+  .heal-snap{background:#fff;border:1.5px solid #e3ddcf;border-radius:9px;padding:7px 9px;font-size:12px;min-width:150px;}
+  .heal-snap .hs-day{font-weight:700;color:#3a352d;display:flex;justify-content:space-between;gap:6px;}
+  .heal-snap .hs-kind{font-weight:400;color:#a09888;font-size:11px;}
+  .heal-snap .hs-meta{color:#8a8175;font-size:11.5px;margin:2px 0 5px;}
+  .heal-snap .hs-btn{padding:3px 10px;font-size:11.5px;}
   .hw-hist{margin-top:16px;}
+  /* 2026-11-24：历史作业独立滚动窗口，高度固定，不参与上面四象限的伸缩 */
+  #tab-hw .hw-hist{flex:0 0 auto;height:clamp(96px,20vh,220px);overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;scrollbar-gutter:stable;
+    border:2px solid var(--line);border-radius:14px;background:#fffdf7;padding:8px 10px;}
+  #tab-hw .hw-hist-head{position:sticky;top:-8px;z-index:2;margin:-8px -10px 6px;padding:8px 10px 6px;
+    background:#fffdf7;border-bottom:1px dashed #e3ddcf;font-weight:700;font-size:calc(15px*var(--fs));color:#6b665d;}
+  #tab-hw .hw-hist-cnt{font-weight:400;color:#a09888;font-size:calc(12.5px*var(--fs));}
+  #tab-hw .hw-hist-empty{color:#a09888;font-size:calc(13px*var(--fs));padding:6px 2px;}
+  /* 没有历史时不占高度（有了就固定高度，记录再多也不动上面的四象限） */
+  #tab-hw .hw-hist.is-empty{height:auto;min-height:0;}
+  #tab-hw .hw-hist .item{font-size:calc(13.5px*var(--fs));line-height:1.6;}
   .hw-hist .item{padding:8px 10px;margin-bottom:8px;font-size:calc(14px*var(--fs));}
   .hw-hist .item b{display:block;color:#6b665d;font-size:calc(13px*var(--fs));margin-bottom:2px;}
+
+  /* ===== 往日作业独立页（2026-12-01） ===== */
+  .hw-histbtn{flex:0 0 auto;font-family:inherit;cursor:pointer;border:2px solid var(--line);
+    background:#fffdf7;border-radius:calc(10px*var(--fs));color:#3a352d;font-weight:700;
+    padding:calc(5px*var(--fs)) calc(12px*var(--fs));font-size:calc(15px*var(--fs));
+    box-shadow:2px 2px 0 rgba(0,0,0,.06);}
+  .hw-histbtn:hover{background:#fff7df;}
+  .hw-histbtn:active{transform:translate(1px,1px);box-shadow:none;}
+  #tab-hwhist.active{display:flex;flex-direction:column;}
+  .hwh-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;padding:14px 16px;}
+  .hwh-bar{display:flex;align-items:center;gap:calc(10px*var(--fs));flex-wrap:wrap;flex:0 0 auto;margin-bottom:10px;}
+  .hwh-back{font-family:inherit;cursor:pointer;border:2px solid var(--line);background:#fffdf7;
+    border-radius:calc(10px*var(--fs));color:#1d4f9e;font-weight:700;
+    padding:calc(5px*var(--fs)) calc(12px*var(--fs));font-size:calc(15px*var(--fs));
+    box-shadow:2px 2px 0 rgba(0,0,0,.06);}
+  .hwh-back:hover{background:#e9f1fd;}
+  .hwh-title{font-size:calc(18px*var(--fs));font-weight:900;color:var(--ink);flex:0 0 auto;line-height:1.2;}
+  .hwh-cnt{font-weight:400;color:#a09888;font-size:calc(13px*var(--fs));}
+  .hwh-search{font-family:inherit;flex:1 1 200px;min-width:0;max-width:calc(420px*var(--fs));
+    font-size:calc(15px*var(--fs));border:2px solid var(--line);border-radius:calc(10px*var(--fs));
+    padding:calc(5px*var(--fs)) calc(10px*var(--fs));background:#fffef9;color:var(--ink);}
+  .hwh-list{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    scrollbar-gutter:stable;padding-right:4px;}
+  .hwh-day{border:2.5px solid var(--line);border-radius:calc(14px*var(--fs));background:#fffdf7;
+    padding:calc(10px*var(--fs)) calc(14px*var(--fs));margin-bottom:calc(10px*var(--fs));position:relative;}
+  .hwh-day.today{border-color:var(--accent);background:#fffaf0;}
+  .hwh-dh{display:flex;align-items:center;gap:calc(8px*var(--fs));flex-wrap:wrap;margin-bottom:6px;}
+  .hwh-dh b{font-size:calc(17px*var(--fs));color:var(--ink);}
+  .hwh-wd{font-size:calc(13px*var(--fs));color:#8a8175;background:#f4efe3;border-radius:6px;
+    padding:1px 7px;}
+  .hwh-del{margin-left:auto;font-family:inherit;cursor:pointer;border:1.5px solid #e0c9c9;
+    background:#fff5f5;border-radius:8px;color:#c0392b;font-size:calc(12.5px*var(--fs));
+    padding:calc(2px*var(--fs)) calc(9px*var(--fs));font-weight:700;}
+  .hwh-del:hover{background:#ffe8e8;}
+  .hwh-sub{display:flex;gap:calc(8px*var(--fs));margin-top:4px;font-size:calc(15px*var(--fs));line-height:1.55;}
+  .hwh-tag{flex:0 0 auto;font-weight:900;border-radius:7px;padding:1px 8px;height:fit-content;
+    font-size:calc(13px*var(--fs));white-space:nowrap;}
+  .hwh-txt{flex:1 1 auto;min-width:0;white-space:pre-wrap;word-break:break-word;color:#33302a;}
+  .hwh-empty{text-align:center;color:#a09888;font-size:calc(16px*var(--fs));padding:40px 0;}
 
   /* 抽卡 / 盲盒（泡泡玛特风）*/
   .gacha-stage{
@@ -409,6 +489,12 @@
   .gacha-stu-item.active{border-color:#f6a835;background:linear-gradient(135deg,#fff8e8,#fffdf7);box-shadow:0 3px 12px rgba(246,168,53,.3);}
   .gacha-stu-item .gsi-no{font-size:clamp(10px,.9vw,13px);color:#a09888;font-weight:700;position:absolute;top:4px;left:6px;}
   .gacha-stu-item .gsi-nm{font-size:clamp(13px,1.2vw,18px);font-weight:700;color:var(--ink);text-align:center;line-height:1.3;}
+  /* 2026-11-24：小组标识（与座位页一致的组号），放在姓名下方 */
+  /* 2026-11-24：空位占位卡（不可点，只为对齐列） */
+  .gacha-stu-item.is-empty{background:repeating-linear-gradient(45deg,#faf7ee,#faf7ee 6px,#f4f0e6 6px,#f4f0e6 12px);
+    border-style:dashed;border-color:#ddd6c6;cursor:default;pointer-events:none;}
+  .gacha-stu-item .gsi-g{font-size:clamp(9px,.75vw,11px);font-weight:700;color:#fff;background:#8a8175;
+    border-radius:6px;padding:0 5px;line-height:1.5;opacity:.85;white-space:nowrap;}
   /* 右侧抽卡区 40% */
   .gacha-right-panel{flex:0 0 40%;display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding:10px;}
   /* Hero */
@@ -464,7 +550,9 @@
   /* 下方区域 30%（T 字横：横跨全宽） */
   .gacha-bottom{flex:0 0 30%;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-top:2px solid #e2dbcb;padding:10px;}
   .gacha-bottom-title{font-size:clamp(13px,1.1vw,16px);font-weight:700;color:var(--ink);margin-bottom:2px;flex-shrink:0;}
-  .gacha-bottom-scroll{flex:1;overflow-y:auto;min-height:0;}
+  .gacha-bottom-scroll{flex:1;overflow-y:auto;min-height:0;
+    /* 2026-11-24：预留滚动条槽，避免"出现/消失"反复触发重排（视觉闪动的另一半原因） */
+    scrollbar-gutter:stable;overscroll-behavior:contain;}
   #gachaPriv{display:flex;flex-direction:column;min-height:0;}
   .priv-head{flex-shrink:0;}
   /* 图鉴 - 每行12张 */
@@ -615,7 +703,7 @@
   .pk-row.pointable{box-shadow:0 0 0 2px var(--accent) inset;border-radius:calc(10px*var(--fs));}
   .pk-row .pk-nm{flex:0 0 auto;font-size:clamp(11px,0.9vw,calc(15px*var(--fs)));font-weight:bold;color:#6b6357;
     min-width:clamp(13px,1.1vw,22px);text-align:right;overflow:hidden;white-space:nowrap;line-height:1.1;}
-  .pk-row .pk-bar{flex:1 1 auto;min-width:0;height:clamp(14px,1.5vw,26px);border-radius:999px;background:#f3eee2;
+  .pk-row .pk-bar{flex:1 1 auto;min-width:0;height:clamp(14px,1.5vw,calc(26px*var(--fs)));border-radius:999px;background:#f3eee2;
     border:2px dashed #cfc6b2;display:flex;align-items:stretch;overflow:hidden;gap:1.5px;padding:1px;}
   .pk-row .pk-bar .blk{flex:1 1 0;min-width:6px;border-radius:999px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12);}
   .pk-row.painted .pk-bar{border-style:solid;border-color:rgba(0,0,0,.22);}
@@ -623,7 +711,8 @@
   .pk-names{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:clamp(2px,0.3vw,5px);justify-content:center;margin-top:3px;}
   .pk-chip{font-size:clamp(10px,0.85vw,calc(14px*var(--fs)));font-weight:bold;color:#33302b;border-radius:calc(999px*var(--fs));cursor:pointer;
     border:2px solid rgba(0,0,0,.22);background:#fffdf7;padding:0 calc(8px*var(--fs));line-height:1.8;min-height:24px;
-    box-shadow:1px 1px 0 rgba(0,0,0,.05);transition:transform .08s;}
+    box-shadow:1px 1px 0 rgba(0,0,0,.05);
+    transition:transform .08s, background .12s, border-color .12s;}
   .pk-chip:hover{transform:scale(1.06);}
   .pk-chip.pointable{box-shadow:0 0 0 2px var(--accent);}
   /* 右侧火箭：最右、窄、高与成员区一致；机身按人数等分，每人一段 */
@@ -683,8 +772,11 @@
   .duty-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
     overflow-y:auto;overflow-x:hidden;padding:clamp(4px,0.3vw,calc(10px*var(--fs))) 0;gap:clamp(4px,0.3vw,calc(10px*var(--fs)));}  /* 超高时可上下滚动，不遮挡 */
   .duty-grid{display:grid;grid-template-columns:clamp(50px, 4vw, 84px) repeat(7, minmax(60px,1fr));gap:clamp(3px, 0.3vw, 8px);
-    width:100%;max-width:none;margin:0 auto;flex:1 1 auto;min-height:0;overflow:hidden;
+    width:100%;max-width:none;margin:0 auto;flex:1 1 auto;min-height:min-content;overflow:hidden;
     grid-template-rows:clamp(34px, 3vw, 56px) repeat(5, minmax(48px,1fr));align-content:stretch;}
+    /* ★ 2026-12-01：min-height 原为 0 → 班级岗一多，flex 就把值日表压扁，overflow:hidden 直接裁掉周五/周四
+       （实测 16 岗裁 30px、24 岗裁 72px）。改成 min-content 后，最多压到"内容不被切掉"的高度就停，
+       多出来的高度由外层 .duty-wrap 的 overflow-y:auto 滚动。正常 5 个岗时高度完全不变。 */
   .dg-corner{}
   .dg-hpos{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(3px,0.3vw,6px);
     background:#ffeaa8;border:2px solid #e6c56b;border-radius:clamp(8px, 0.6vw, 14px);padding:clamp(2px, 0.2vw, 6px) clamp(3px,0.3vw,8px);
@@ -806,13 +898,14 @@
   }
 
   /* ===== 自动刷新提示横幅 ===== */
+  /* 2026-11-12：改 fixed 悬浮，不占文档流（原 sticky 占 58px，把座位页第 6 行挤出屏幕） */
   .auto-refresh-notice{
     background:linear-gradient(135deg,#fff3cd,#ffe69c);
     border-bottom:2px solid #ffc107;
     padding:10px 20px;
     box-shadow:0 2px 8px rgba(0,0,0,0.1);
-    position:sticky;
-    top:0;
+    position:fixed;
+    left:0;right:0;top:0;
     z-index:1000;
     animation:slideInDown 0.3s ease-out;
   }
@@ -1124,6 +1217,11 @@
   /* ===== 作业四象限充满屏、字体大 ===== */
   #tab-hw.active{display:flex;flex-direction:column;}  /* 仅激活时显示，否则 section.tab 的 display:none 生效（修复四象限串页） */
   #tab-hw .hw-wrap{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;}
+  /* 2026-12-01：行高改由 JS 的 layoutHwQuad() 按各科字数分配（内联 style 覆盖这里），
+     1fr 1fr 只是没内容时的默认值。
+     ⚠️ 千万不要给 grid-template-rows 加 transition：从 `1fr 1fr` 过渡到 `406px 228px`
+     属于 flex 单位↔长度，Chromium 插值不了，动画会永久卡在起始值 —— 内联样式明明写对了，
+     计算值却一直是旧的（实测 t0/t60/t200/t600 全部不动，只有去掉 transition 才生效）。 */
   .hw-quad{flex:1 1 auto;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;min-height:0;}
   .hw-q{display:flex;flex-direction:column;min-height:0;}
   .hw-q textarea.hw{flex:1 1 auto;min-height:0;font-size:calc(var(--hwfs,36)*1px*var(--fs));line-height:1.5;}
@@ -1140,11 +1238,30 @@
   .dg-cell .lock-ic{position:absolute;top:2px;right:4px;font-size:calc(13px*var(--fs));cursor:pointer;opacity:.55;z-index:3;user-select:none;}
   .dg-cell .lock-ic:hover{opacity:1;}
   .duty-tile.special{box-shadow:0 0 0 3px var(--pink) inset,2px 2px 0 rgba(0,0,0,.06);}
-  .duty-pos-list{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:6px;}
-  .duty-pos-list .dp{display:flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:10px;
-    padding:4px 6px;font-size:calc(12px*var(--fs));background:#fffdf7;font-weight:bold;
-    max-width:100%;box-sizing:border-box;overflow:hidden;min-height:36px;}
-  .duty-pos-list .dp .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;}
+  /* ★ 2026-12-01：班级岗卡片列数规则（用户要求"每行 6~8 个，标签自动收窄"）。
+     之前用 calc(320px*var(--fs)) 做最小卡宽，问题出在 --fs 在 2400px 处从 1 跳到 1.8，
+     而可用宽度只增长 34%（1824 → 2445）→ 2560 屏反而只剩 4 列。
+     现在改用 vw 定卡宽（clamp 兜底），四种屏幕稳定落在 6~8 列：
+       3480 → 12vw≈417px → 8 列 ｜ 2560 → 307px → 7 列
+       1920 → 230px → 7 列     ｜ 1280 → 180px(下限) → 6 列
+     「标签自动收窄」：卡变窄时压缩的是**岗位名**（可省略号），学生姓名永远完整显示 ——
+     因为值日表的核心信息是"谁负责什么"，姓名丢了等于白搭。 */
+  .duty-pos-list{display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(clamp(180px,12vw,460px),1fr));
+    gap:clamp(4px,0.35vw,8px);margin-top:6px;}
+  .duty-pos-list .dp{display:flex;align-items:center;gap:clamp(3px,0.25vw,6px);
+    border:2px solid var(--line);border-radius:10px;
+    padding:4px clamp(4px,0.4vw,8px);
+    font-size:clamp(14px,1.12vw,calc(20px*var(--fs)));
+    background:#fffdf7;font-weight:bold;
+    max-width:100%;box-sizing:border-box;overflow:hidden;
+    min-height:clamp(26px,1.75vw,calc(30px*var(--fs)));}
+  /* 岗位名：卡窄时先压它 */
+  .duty-pos-list .dp .dp-role{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  /* 学生姓名：永不压缩、永不省略 */
+  .duty-pos-list .dp .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto;max-width:62%;}
+  /* 学号不上卡片（实测它占 15~30px，是岗位名被省略的最后一根稻草）；改放 title，鼠标悬停仍可见 */
+  .duty-pos-list .dp .dt-no{display:none;}
   .duty-pos-list .dp svg,.duty-pos-list .dp .icon-img{max-width:1.1em;max-height:1.1em;flex-shrink:0;}
   .duty-pos-list .dp.special{border-color:var(--pink);color:#d05a86;}
   .duty-pos-list .dp .x{cursor:pointer;color:#c0392b;font-weight:bold;}
@@ -1177,7 +1294,12 @@
   #btnEdit.on{background:var(--accent);}
   .mini-sel{font-family:inherit;font-size:clamp(13px,1.1vw,calc(17px*var(--fs)));border:2px solid var(--line);border-radius:calc(8px*var(--fs));
     padding:calc(4px*var(--fs)) calc(8px*var(--fs));background:#fffef9;min-height:40px;cursor:pointer;font-weight:bold;}
-  .stu-card.seat-empty{opacity:.32;pointer-events:none;}
+  /* 2026-11-24：空位原来 opacity .32，投影上几乎看不见，老师以为"没留位置"。
+     改成与座位页 .seat.empty 一致的斜纹底 + 虚线边，"空位"两字清晰可读。 */
+  .stu-card.seat-empty{opacity:.6;pointer-events:none;
+    background:repeating-linear-gradient(45deg,#f7f3e9,#f7f3e9 7px,#efe9db 7px,#efe9db 14px) !important;
+    border-style:dashed !important;border-color:#cfc7b4 !important;box-shadow:none !important;}
+  .stu-card.seat-empty .nm{color:#a89e8b;font-weight:700;letter-spacing:2px;}
 
   /* ===== 动物头像 Lv 徽章（正式版：认领制 + 果冻徽章 + 星行） ===== */
   .lvbadge{position:absolute;top:0;left:-7px;background:#ffc93c;border:none;border-radius:.33em;
@@ -1285,8 +1407,14 @@
     .duty-wrap{overflow:visible;justify-content:flex-start;}
     .duty-grid{flex:none;height:auto;grid-template-rows:clamp(44px,6vw,64px) repeat(5,minmax(52px,68px));}
     #tab-hw .hw-wrap{flex:none;}
-    .hw-quad{grid-template-rows:auto auto;flex:none;}
-    .hw-q textarea.hw{flex:none;min-height:130px;}
+    /* ★ 2026-12-01：原为 grid-template-rows:auto auto; flex:none → 行高随内容/字号变化，
+       调大字号四格就整体变高把页面撑开（实测 1280 下字号 50 时格高 187→229px）。
+       改为固定两行等分 + 给四象限一个下限高度，字号再也撑不动布局。 */
+    .hw-quad{grid-template-rows:1fr 1fr;flex:1 1 auto;min-height:clamp(340px,60vh,700px);}
+    /* ★ 2026-12-01：原为 flex:none;min-height:130px → 输入框死钉在 128px，而格子有 263px，
+       底下 100 多像素彩色区域全空着（用户："下面还有空间没有利用"）。
+       改成 flex:1 让它吃满格子，只保 96px 的下限，短屏也不至于挤成一条缝。 */
+    .hw-q textarea.hw{flex:1 1 auto;min-height:96px;}
     .sched-layout{flex:none;}
     .sched-layout>.today-card,.rhyme-card,.week-card{flex:none;}
     .rhyme-card{min-height:170px;} .week-card{min-height:320px;} .today-card{min-height:240px;}
@@ -1839,6 +1967,7 @@ details.adv[open]>summary .adv-caret{transform:rotate(90deg);}
         <div class="hw-fsbar" title="勾选后：某一科内容变多时，这一科的字号会自动缩小，保证整段都看得见、不溢出，也不出现滚动条">
           <label><input type="checkbox" id="hwFit" checked> 🔍 自动适应</label>
         </div>
+        <button id="hwHistBtn" class="hw-histbtn" title="查看以前每天的作业（整页浏览，可按日期搜索、可删除单天）">📚 往日作业</button>
       </div>
       <div class="hw-quad">
         <div class="hw-q" style="--qc:#e57373;--qb:#fdecec">
@@ -1859,7 +1988,18 @@ details.adv[open]>summary .adv-caret{transform:rotate(90deg);}
         </div>
       </div>
     </div>
-    <div class="hw-hist" id="hwHist" data-page-node-id="wHeDGEpKjWThoxv1VKGV8l"></div>
+  </section>
+
+  <!-- 往日作业：独立成页（2026-12-01 从四象限下方搬出来） -->
+  <section class="tab" id="tab-hwhist" data-page-node-id="hwhistPage">
+    <div class="hwh-wrap sketch">
+      <div class="hwh-bar">
+        <button id="hwhBack" class="hwh-back" title="回到今天的作业四象限">← 返回今日作业</button>
+        <div class="hwh-title">📚 往日作业 <span class="hwh-cnt" id="hwhCnt"></span></div>
+        <input type="text" id="hwhSearch" class="hwh-search" placeholder="🔍 搜日期或内容（如 11-15、古诗）">
+      </div>
+      <div class="hwh-list" id="hwhList"></div>
+    </div>
   </section>
 
   <!-- 小组对抗赛：组装火箭 -->
@@ -2396,6 +2536,22 @@ dog 狗"></textarea>
         </select>
         <span class="hint">平时改动即时保存；这里只是额外保险。</span>
       </div>
+      <div class="srow" style="flex-wrap:wrap;gap:6px;">
+        <span>⏰ 每天定点备份：</span>
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:13px;">
+          <input type="checkbox" id="setPointOn" checked> 开启
+        </label>
+        <input type="time" id="setPointTime" value="14:00" class="mini-sel" style="width:104px;">
+        <label style="display:inline-flex;align-items:center;gap:4px;font-size:13px;">
+          <input type="checkbox" id="setPointWorkday" checked> 仅周一~周五
+        </label>
+        <span class="hint" id="pointHint" style="flex-basis:100%;">—</span>
+      </div>
+      <div class="srow hint" style="display:block;line-height:1.7;">
+        到了设定时间后，当天<b>第一次操作或打开程序</b>时会自动多存一份带时间的档案
+        （如 <code>数据包-2026-11-24-14点.json</code>），当天只存一次、不会被后续修改覆盖。<br>
+        ⚠️ 网页不能后台运行，所以是「到点后补存」而不是「准点弹窗」；只要当天到点后打开过程序就一定会有。
+      </div>
       <div class="srow"><span>💾 保存时下载文件：</span>
         <select id="setAutoExport" class="mini-sel"><option value="1" selected>每次都下载（推荐）</option><option value="0">只存本机、不下载</option></select>
       </div>
@@ -2404,6 +2560,12 @@ dog 狗"></textarea>
     <div id="migCard" class="mig-card"></div>
     <div class="srow hint" style="display:block;line-height:1.75;" title="① 数据同时存在两处：本机浏览器 + 绑定的程序文件（推荐绑定，第二天空手就能读回）。② 要带走：点「⬇ 导出全部数据」存 U 盘；或「📄 导出换机包」直接双击。③ 还原：「⬆ 导入数据包」选 .json，或「🛟 找回昨天数据」。建议开学、每周末、学期末各备份一次。">
       🛟 <b>数据在哪：</b>本机浏览器 + 绑定的程序文件（离线、不上传）。<b>要带走：</b>「⬇ 导出全部数据」。<b>要还原：</b>「⬆ 导入数据包」，或直接双击绑定的程序文件。<span style="color:#a06a00;">建议每周备份一次。</span>
+    </div>
+    <h3 style="font-size:15px;margin-top:14px;">🩺 数据自检（自动发现并修复数据问题）</h3>
+    <div id="healCard" class="heal-card"><div class="heal-loading">正在检查数据…</div></div>
+    <div class="srow hint" style="display:block;line-height:1.75;">
+      程序每天会自动留一份完整快照（保留 400 天），导入 / 清空 / 换名单等危险操作前也会再留一份。<br>
+      发现问题时这里会标红，点「一键自愈」就能修好，<b>不需要任何外部工具</b>。
     </div>
     <div class="srow">
       <button class="mini-btn" id="fullReset" style="background:#fdeaea;border-color:#e0533c;">🗑 清空全部数据</button>
@@ -3293,14 +3455,52 @@ function load(){
       try{ const cur=s? JSON.parse(s):null; applied=(cur&&cur.__appliedMig)||null;
            if(!applied && cur && cur.__appliedMigFp) applied={fp:cur.__appliedMigFp, at:0};   // 兼容旧字段
       }catch(e){ applied=null; }
+      /* ===== 2026-11-18 修·根治「换程序后积分/座位回退」 =====
+         原判定只看「这份包应用过没有」：at 不同就当新包 → 覆盖本机。
+         但替换程序时用的文件，往往内嵌着几天前"提前拷出"的旧数据 →
+         一覆盖，大屏上更新的积分/座位/课表全都退回那天（用户实测"前两天积分减少、座位变了"）。
+         现加一道「数据水位」闸门：先比谁的数据更新，只有文件里的确实更新才允许覆盖。 */
+      function _dailyCnt(st){ try{ const D=(st&&st.daily)||{}; let n=0; Object.keys(D).forEach(d=>{ n+=Object.keys(D[d]||{}).length; }); return n; }catch(e){ return 0; } }
+      function _lastDay(st){ try{ const ks=Object.keys((st&&st.daily)||{}); return ks.length?ks.sort().pop():''; }catch(e){ return ''; } }
+      function _scoreSum(st){ try{ return (st.students||[]).reduce((a,x)=>a+(+x.score||0),0); }catch(e){ return 0; } }
+      function _seatCnt(st){ try{ return (st&&Array.isArray(st.seatPlans))? st.seatPlans.filter(Boolean).length : 0; }catch(e){ return 0; } }
+
+      let _cur=null;
+      try{ _cur=s? JSON.parse(s):null; }catch(e){ _cur=null; }
+
+      let _localNewer=false, _why=[];
+      if(_cur){
+        const cD=_lastDay(_cur), eD=_lastDay(emb);
+        if(cD && (!eD || cD>eD)){ _localNewer=true; _why.push('本机最新记录日 '+cD+' > 包里 '+eD); }
+        const cN=_dailyCnt(_cur), eN=_dailyCnt(emb);
+        if(!_localNewer && cN>eN){ _localNewer=true; _why.push('本机积分记录 '+cN+' 条 > 包里 '+eN+' 条'); }
+        const cS=_scoreSum(_cur), eS=_scoreSum(emb);
+        if(!_localNewer && cN===eN && cS>eS){ _localNewer=true; _why.push('本机总分 '+cS+' > 包里 '+eS); }
+        const cSeat=_seatCnt(_cur), eSeat=_seatCnt(emb);
+        if(!_localNewer && cSeat>eSeat){ _localNewer=true; _why.push('本机已存座位方案 '+cSeat+' 套 > 包里 '+eSeat+' 套'); }
+      }
+
       // 判定：这份包（按 导出时间+指纹 识别）本机是否已应用过。任一不同 = 新包 → 应用。
-      const needApply=!applied || applied.fp!==embFp || applied.at!==embAt;
+      let needApply=!applied || applied.fp!==embFp || applied.at!==embAt;
+
+      // 【闸门】文件里的数据比本机旧 → 拒绝覆盖，保住本机
+      if(needApply && _localNewer){
+        needApply=false;
+        window.__CLASS_MIG_BLOCKED__={why:_why.join('；'), embAt:embAt, appliedAt:(applied&&applied.at)||0};
+        try{ console.warn('[数据保护] 已拒绝用文件里的旧数据覆盖本机：'+_why.join('；')); }catch(e){}
+      }
       if(needApply){
         if(s){ try{ localStorage.setItem(KEY+'_prevmig', s); window.__CLASS_MIG_OVERWROTE__=true; }catch(e){} }
         try{ s=JSON.stringify(emb); __seeded=true; }catch(e){ s=null; }
       }
     }
     window.__CLASS_MIG_APPLIED__=__seeded;
+    /* 2026-11-18 修：原为 if(!s) return null —— 主键被清空时直接放弃，KEY_BK 明明还在也读不到，
+       下次 initDate() 里的 save() 立刻用默认值把备份也覆盖掉，"双保险"形同虚设。
+       现改为：主键空就回落读备份；只有两者都空才判定为无存档。 */
+    if(!s){
+      try{ const b=localStorage.getItem(KEY_BK); if(b){ s=b; window.__CLASS_FROM_BAK__=true; } }catch(e){}
+    }
     if(!s) return null; 
     let obj;
     try{ obj=JSON.parse(s); }
@@ -3508,13 +3708,60 @@ function schedMirror(){
     state.schedSets[m]={schedule:state.schedule||{}, layout:(state.schedLayout||LAYOUT_SUMMER).slice(), note:state.schedNote||{}};
   }catch(e){}
 }
+/* ===== 2026-11-24：卡片丢失保险 =====
+   实测事故：11-18 还有 400 张卡，11-19 的换机包里变成 0 张（学生抽的卡全没了）。
+   原因是从外部数据覆盖时把 studentCards 一起清掉了。
+   这里在每次保存前算一下卡片总数：一旦从「有」变成 0，立刻把上一份好数据另存到
+   _bak_cards，并把当时的卡片写进控制台，事后可以一键找回。 */
+let _lastCardTotal=-1;
+function _cardTotal(st){
+  try{
+    var sc=(st&&st.studentCards)||{}, t=0;
+    Object.keys(sc).forEach(function(sid){ Object.keys(sc[sid]||{}).forEach(function(c){ t+=(+sc[sid][c])||0; }); });
+    Object.keys((st&&st.collection)||{}).forEach(function(c){ t+=(+st.collection[c])||0; });
+    return t;
+  }catch(e){ return 0; }
+}
+function _cardGuard(){
+  try{
+    var now=_cardTotal(state);
+    if(_lastCardTotal>0 && now===0){
+      /* 卡片归零：把上一次的好数据留一份（只留一份，避免刷爆存储） */
+      try{
+        var prev=localStorage.getItem(KEY_BK);
+        if(prev){
+          var pv=JSON.parse(prev);
+          if(_cardTotal(pv)>0){
+            localStorage.setItem(KEY+'_bak_cards', prev);
+            try{ console.warn('[卡片保险] 检测到卡片归零（原有 '+_cardTotal(pv)+' 张），已备份到 '+KEY+'_bak_cards'); }catch(e){}
+            try{ toast('⚠️ 检测到卡片被清空，已自动留了一份备份（可在「每日积分体检」里找回）',7000); }catch(e){}
+          }
+        }
+      }catch(e){}
+    }
+    if(now>0) _lastCardTotal=now;
+  }catch(e){}
+}
+
 function save(){
   try{
     schedMirror();
     syncPKMembersToSeat();   // 落盘前对齐：竞赛小组成员始终与座位表一致（导出的换机包也一致）
+    _cardGuard();            /* 2026-11-24：卡片归零前自动留备份 */
     const js=JSON.stringify(state);
     localStorage.setItem(KEY, js);
     localStorage.setItem(KEY_BK, js);          // 双保险备份
+    /* 2026-11-18：同步给「外置数据文件」模块（节流写入 班级数据.json） */
+    try{ window.__CLASS_EXT_TOUCH__ && window.__CLASS_EXT_TOUCH__(js); }catch(e){}
+    /* 2026-11-24：同步给「数据自愈」模块 → 每天自动留一份快照 */
+    try{ window.__CLASS_HEAL_TOUCH__ && window.__CLASS_HEAL_TOUCH__(js); }catch(e){}
+    /* 2026-11-24：保存后顺带检查「定点备份」是否该补存（内部有 60s 节流） */
+    try{
+      if(!window._pointSaveAt || Date.now()-window._pointSaveAt > 60000){
+        window._pointSaveAt = Date.now();
+        setTimeout(function(){ try{ checkPointBackup(); }catch(e){} }, 2000);
+      }
+    }catch(e){}
     const d=new Date(), t=d.toTimeString().slice(0,8);
     const txt='✓ 已自动保存 '+t;
     if(_lastSaveTxt!==txt){ _lastSaveTxt=txt; const el=document.getElementById('saveState'); if(el) el.textContent=txt; }
@@ -3523,6 +3770,8 @@ function save(){
 
 /* ===================== 工具 ===================== */
 const $ = sel=>document.querySelector(sel);
+/* 2026-11-24：全局 HTML 转义（作业历史 / 抽卡名卡渲染姓名时用；此前没有这个函数） */
+function escHtml(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function toast(msg){ const t=$('#toast'); if(!t) return; t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1600); }
 function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function weekday(){ const d=new Date().getDay(); return WEEK[(d+6)%7]; } // 周一=0
@@ -4215,6 +4464,13 @@ function renderSeating(){
 function swapSeat(a,b){
   if(a===b)return;
   const t=state.seatBase[a]; state.seatBase[a]=state.seatBase[b]; state.seatBase[b]=t;
+  /* 2026-11-24：手动调过座位＝老师认可当前排法，把本周锁定为轮换起点，
+     否则跨周打开程序时 applyAutoRotation() 会再自动轮换一次，把刚排的座位打乱。
+     想恢复自动轮换：点「3 轮换」重新勾选「自动轮换」即可重置起点。 */
+  if(state.seatAutoRotate){
+    state.seatBaseDate=fmtDate(mondayOf(new Date()));
+    state.seatRotation=0;
+  }
   save(); rerenderAll();
 }
 function clickSwap(idx,seat){
@@ -4328,6 +4584,9 @@ function dutyTap(sid){
 }
 function renderDuty(){
   const grid=$('#dutyGrid'); if(!grid) return; grid.innerHTML='';
+  /* 2026-11-18：值日页每次重渲染都把「一键加分」恢复可用（防上一次的临时禁用残留） */
+  { const _b=document.getElementById('dutyBonus');
+    if(_b){ _b.disabled=false; _b.style.opacity=''; _b.style.cursor=''; } }
   const drt=$('#dutyResetTeacher'); if(drt) drt.textContent=state.dutyTeacher?'📋 按教师调整（已存）':'📋 应用调整';
   buildDutyChips();
   const cols=DUTY_COLS();
@@ -4404,7 +4663,9 @@ function renderDutyCustom(){
   (state.dutyCustom||[]).forEach((p,i)=>{
     const st=state.students.find(x=>x.id===p.sid);
     const el=document.createElement('span'); el.className='dp'+(p.special?' special':'')+(dutySelSid!==null?' assignable':'');
-    el.innerHTML=`${toolIcon(p.icon)} ${p.role}：<span class="who">${st?('<span class="dt-no">'+ (st.id+1) +'</span>'+st.name):'未指派'}</span> <span class="x" data-i="${i}">✕</span>`;
+    /* 2026-12-01：岗位名单独包 .dp-role（卡窄时省略它），姓名 .who 不压缩；学号移到 title */
+    el.title = st ? (p.role+'：'+String(st.id+1).padStart(2,'0')+' '+st.name+'（点此指派 / ✕ 删除）') : (p.role+'：未指派（点此指派 / ✕ 删除）');
+    el.innerHTML=`${toolIcon(p.icon)}<span class="dp-role">${p.role}</span><span class="who">${st?st.name:'未指派'}</span><span class="x" data-i="${i}">✕</span>`;
     // 点岗位主体：若上面值日表已选中某同学，则把Ta调来担任此岗
     el.addEventListener('click',()=>{
       if(dutySelSid===null){ toast('先在上方值日表点一个同学的名字，再点这里指派'); return; }
@@ -4433,19 +4694,62 @@ function renderHomework(){
   const d=todayStr();
   const hwDateEl=$('#hwDate'); if(hwDateEl) hwDateEl.textContent=d;
   const rec=state.homework[d]||{语文:'',数学:'',英语:'',其他:''};
-  document.querySelectorAll('#tab-hw textareaa.hw').forEach(ta=>{ ta.value=rec[ta.dataset.sub]||''; });
-  const hist=$('#hwHist'); if(!hist) return; hist.innerHTML='';
-  const keys=Object.keys(state.homework).filter(k=>k!==d).sort().reverse().slice(0,8);
-  keys.forEach(k=>{
-    const o=state.homework[k];
-    const lines=['语文','数学','英语','其他'].map(sub=>o[sub]?`【${sub}】${o[sub]}`:'').filter(Boolean).join('<br>');
-    if(!lines) return;
-    const it=document.createElement('div'); it.className='item sketch soft';
-    it.innerHTML=`<b>${k}</b>${lines}`;
-    hist.appendChild(it);
+  document.querySelectorAll('#tab-hw textarea.hw').forEach(ta=>{
+    ta.value=rec[ta.dataset.sub]||'';
+    ta.dataset.shadow=ta.value;   /* 2026-11-24：影子副本 = 刚写进 DOM 的值，用来判断"是否被人改过" */
   });
-  if(hist.children.length) hist.insertAdjacentHTML('afterbegin','<h2 class="sec" style="font-size:18px;">📚 近期作业</h2>');
-  requestAnimationFrame(fitHwFonts);   /* ★ 布局完成后再算一次字号适配 */
+  /* 2026-12-01：往日作业已搬到独立页 #tab-hwhist（原位置只留一条窄带，占掉四象限 103px 高度）。 */
+  layoutHwQuad();                                          /* 先按今天各科的字数分行高 */
+  requestAnimationFrame(function(){ layoutHwQuad(); fitHwFonts(); });  /* ★ 布局完成后再算一次字号适配 */
+}
+
+/* ===================== 渲染：往日作业（独立页，2026-12-01） ===================== */
+const HW_SUBS=[
+  {k:'语文', c:'#e57373', bg:'#fdecec'},
+  {k:'数学', c:'#5c9ded', bg:'#e9f1fd'},
+  {k:'英语', c:'#f0a54a', bg:'#fdf0e1'},
+  {k:'其他', c:'#43a047', bg:'#e9f6e7'}
+];
+const HW_WD=['周日','周一','周二','周三','周四','周五','周六'];
+function renderHwHist(){
+  const box=$('#hwhList'); if(!box) return;
+  box.innerHTML='';
+  const kw=(($('#hwhSearch')&&$('#hwhSearch').value)||'').trim().toLowerCase();
+  const today=todayStr();
+  const days=Array.isArray(state.hwHistHidden)?state.hwHistHidden:[];
+  const keys=Object.keys(state.homework||{}).sort().reverse();
+  let shown=0;
+  keys.forEach(k=>{
+    if(days.indexOf(k)>=0) return;                 /* 被"删除"的日期不再显示 */
+    const o=state.homework[k]||{};
+    const has=HW_SUBS.some(x=>String(o[x.k]||'').trim());
+    if(!has) return;
+    if(kw){
+      const blob=(k+' '+HW_SUBS.map(x=>o[x.k]||'').join(' ')).toLowerCase();
+      if(blob.indexOf(kw)<0) return;
+    }
+    shown++;
+    const wd=(()=>{ try{ return HW_WD[new Date(k+'T00:00:00').getDay()]||''; }catch(e){ return ''; } })();
+    const el=document.createElement('div');
+    el.className='hwh-day'+(k===today?' today':'');
+    const subHtml=HW_SUBS.map(x=>{
+      const v=String(o[x.k]||'').trim();
+      if(!v) return '';
+      return '<div class="hwh-sub"><span class="hwh-tag" style="color:'+x.c+';background:'+x.bg+'">'+x.k+'</span>'
+           + '<span class="hwh-txt">'+escHtml(v)+'</span></div>';
+    }).join('');
+    el.innerHTML='<div class="hwh-dh"><b>'+k+'</b><span class="hwh-wd">'+wd+(k===today?' · 今天':'')+'</span>'
+      + '<button class="hwh-del" data-day="'+k+'" title="从列表里删掉这一天的作业（会同时清空它的记录）">🗑 删除</button></div>'
+      + subHtml;
+    box.appendChild(el);
+  });
+  const cnt=$('#hwhCnt');
+  if(cnt) cnt.textContent = kw ? ('找到 '+shown+' 天') : ('共 '+shown+' 天');
+  if(!shown){
+    const em=document.createElement('div'); em.className='hwh-empty';
+    em.textContent = kw ? '没有匹配的作业记录' : '还没有往日作业';
+    box.appendChild(em);
+  }
 }
 
 /* ---------- 作业页：输入即存 + 字号滑杆 / 自动适应（2026-09-24） ---------- */
@@ -4456,16 +4760,31 @@ function hwRec(create){
   return rec||null;
 }
 /* 把四个输入框里现在的文字收回 state；任何一个渲染入口之前都必须先调它 */
-function flushHwInputs(){
+function flushHwInputs(fromInput){
   if(!_stateReady) return false;
   const tas=document.querySelectorAll('#tab-hw textarea.hw');
   if(!tas.length) return false;
+  /* 2026-11-24 根因修复：原来无条件把四个框的当前值写回 state。
+     但页面刚打开时框还没回填（值为空）→ 一"打开作业页"就把当天作业清空了。
+     现在用影子副本判断：只有和"上次写进 DOM 的值"不一样（＝真被人改过）才收回。 */
+  let dirty=false;
+  tas.forEach(ta=>{ if(ta.value !== (ta.dataset.shadow||'')) dirty=true; });
+  if(!dirty) return false;
+
   let changed=false, any=false;
   const rec=hwRec(true);
-  tas.forEach(ta=>{ const sub=ta.dataset.sub, v=ta.value;
-    if((rec[sub]||'')!==v){ rec[sub]=v; changed=true; }
-    if(String(v).trim()) any=true; });
-  if(!any) delete state.homework[todayStr()];   /* 四项都空 → 不留下空日期 */
+  tas.forEach(ta=>{
+    const v=ta.value;
+    const sub=ta.dataset.sub;
+    if(v !== (ta.dataset.shadow||'')){
+      ta.dataset.shadow=v;                 /* 更新影子，避免重复写 */
+      if((rec[sub]||'')!==v){ rec[sub]=v; changed=true; }
+    }
+    if(String(v).trim()) any=true;         /* 是否还有任何内容 */
+  });
+  /* 2026-11-24 修：原来无论谁调用都删 —— 重渲染时框里是空的（拼写 bug 导致没回填），
+     于是"打开作业页"就把当天作业删了。现在只有用户真的清空（fromInput）才删。 */
+  if(!any && fromInput) delete state.homework[todayStr()];
   return changed;
 }
 /* 字号：每科一个滑杆（放在该科彩色卡片里）；开了「自动适应」时，某一科内容装不下就单独缩它，保证不溢出、不出滚动条 */
@@ -4476,6 +4795,89 @@ function hwFsOf(sub){
   if(!(v>0)) v=HW_FS_DEFAULT;
   return Math.max(HW_FS_MIN, Math.min(HW_FS_MAX, v));
 }
+/* ---------- 作业四象限：按各科内容多少分配"上下两行"的高度（2026-12-01，P1-9 第二步） ----------
+   为什么需要它：
+   ① 原来四格永远 1fr 1fr —— 语文写满 8 行、英语一个字没有，两格一样高；空格子白占半屏，
+      有作业的那一格反而被挤得只能缩字号（实测 3480 大屏语文已经溢出 18px 还是照缩）。
+   ② 现在先量每格"真正需要多高"，再按需求分给行高；整行两科全空时这一行收成一条窄边
+      （高度 = 表头 + 3 行字，仍能点开输入），把地方全让给有作业的那一行。
+   总量不变（.hw-quad 是 flex:1 1 auto，撑满页面），所以调字号不会再把格子撑大/撑小 ——
+   正好对上"四格窗口的大小不能随字号放大而放大"。 */
+var _hwH1 = 0;
+/* 一次性把四个框压到 1px 量出真实内容高度，再原样还原。
+   不能用 scrollHeight 直接量：它恒 ≥ clientHeight，短内容永远量不出真实值。 */
+function hwTextH(tas){
+  var old = tas.map(function(t){ return [t.style.height, t.style.flex, t.style.overflow]; });
+  tas.forEach(function(t){ t.style.overflow='hidden'; t.style.flex='0 0 auto'; t.style.height='1px'; });
+  var h = tas.map(function(t){ return t.scrollHeight; });
+  tas.forEach(function(t,i){ t.style.height=old[i][0]; t.style.flex=old[i][1]; t.style.overflow=old[i][2]; });
+  return h;
+}
+function layoutHwQuad(opt){
+  var root = document.getElementById('tab-hw'); if(!root) return;
+  var quad = root.querySelector('.hw-quad'); if(!quad) return;
+  var cells = Array.prototype.slice.call(quad.querySelectorAll('.hw-q'));
+  if(cells.length !== 4) return;
+  if(root.clientHeight <= 0) return;                 /* 页面没显示，量出来全是 0，等切回来再算 */
+  var tas = cells.map(function(q){ return q.querySelector('textarea.hw'); });
+  if(tas.some(function(t){ return !t; })) return;
+
+  /* 每格的"固定开销"= 内边距 + 边框 + 科目标题行（含下边距），再留 3 行字的活动余地 */
+  var lh0 = parseFloat(getComputedStyle(tas[0]).lineHeight) || 40;
+  var base = cells.map(function(q,i){
+    var qh = q.querySelector('.hw-qh'), cs = getComputedStyle(q);
+    var pad = (parseFloat(cs.paddingTop)||0) + (parseFloat(cs.paddingBottom)||0)
+            + (parseFloat(cs.borderTopWidth)||0) + (parseFloat(cs.borderBottomWidth)||0);
+    var hh = qh ? (qh.getBoundingClientRect().height + (parseFloat(getComputedStyle(qh).marginBottom)||0)) : 0;
+    var lh = parseFloat(getComputedStyle(tas[i]).lineHeight) || lh0;
+    return pad + hh + 3*lh;
+  });
+  var textH = hwTextH(tas);
+  var need = base.map(function(b,i){ return b + textH[i] + 4; });
+
+  var cs2 = getComputedStyle(quad);
+  var gap = parseFloat(cs2.rowGap) || 0;
+  var avail = quad.clientHeight - gap;
+  if(!(avail > 0)) return;
+
+  var has = tas.map(function(t){ return !!String(t.value||'').trim(); });
+  if(!has[0] && !has[1] && !has[2] && !has[3]){
+    quad.style.gridTemplateRows = '';                /* 四科全空：回到默认等分，不要凭空收窄 */
+    _hwH1 = 0;
+    return;
+  }
+
+  var minR = Math.min(Math.max.apply(null, base), avail * 0.45);
+  var r1 = Math.max(need[0], need[1]);               /* 第一行：语文 / 数学 */
+  var r2 = Math.max(need[2], need[3]);               /* 第二行：英语 / 其他 */
+  var h1, h2;
+  if(!has[2] && !has[3]){                            /* 下面一行两科全空 → 收成窄边 */
+    h2 = minR; h1 = avail - minR;
+  } else if(!has[0] && !has[1]){                      /* 上面一行两科全空 */
+    h1 = minR; h2 = avail - minR;
+  } else {                                            /* 两行都有作业：按需要量分，各自不低于 minR */
+    var sum = r1 + r2;
+    h1 = avail * (sum > 0 ? r1/sum : 0.5);
+    h1 = Math.min(Math.max(h1, minR), avail - minR);
+    h2 = avail - h1;
+  }
+  /* 打字时只许「光标所在的那一行」变高、不许变矮：否则删字会把框往上抽，看着一跳一跳。
+     注意必须认行：在第一行（语文/数学）打字要让第一行吃第二行；在第二行（英语/其他）打字则相反。
+     早期写法一律锁死第一行 → 在英语里打字永远不会给它让地方。 */
+  if(opt && opt.growOnly && _hwH1 > 0){
+    var ae = document.activeElement, ci = -1;
+    for(var k=0;k<4;k++){ if(tas[k]===ae || (ae && cells[k].contains(ae))){ ci=k; break; } }
+    var row = (ci<2) ? 0 : 1;
+    var prevH1 = Math.min(_hwH1, avail), prevH2 = avail - prevH1;
+    if(row===0 && h1 < prevH1){ h1 = prevH1; h2 = avail - h1; }
+    if(row===1 && h2 < prevH2){ h2 = prevH2; h1 = avail - h2; }
+  }
+  if(!(h1 > 0)) h1 = 0;
+  if(!(h2 > 0)) h2 = 0;
+  _hwH1 = h1;
+  quad.style.gridTemplateRows = Math.round(h1) + 'px ' + Math.round(h2) + 'px';
+}
+
 function fitHwFonts(){
   const root=document.getElementById('tab-hw'); if(!root) return;
   /* 滑杆读数与 state 对齐 */
@@ -4517,14 +4919,17 @@ function fitHwFonts(){
     const sub=sl.dataset.sub, out=root.querySelector('.fsv[data-fsv="'+sub+'"]');
     sl.value=hwFsOf(sub); if(out) out.textContent=sl.value;
     sl.addEventListener('input',()=>{ state.hwFontSize[sub]=parseInt(sl.value,10)||HW_FS_DEFAULT;
-      if(out) out.textContent=sl.value; fitHwFonts(); saveLater(); });
-    sl.addEventListener('change',()=>{ state.hwFontSize[sub]=parseInt(sl.value,10)||HW_FS_DEFAULT; fitHwFonts(); save(); });
+      if(out) out.textContent=sl.value; layoutHwQuad(); fitHwFonts(); saveLater(); });
+    sl.addEventListener('change',()=>{ state.hwFontSize[sub]=parseInt(sl.value,10)||HW_FS_DEFAULT; layoutHwQuad(); fitHwFonts(); save(); });
   });
   root.querySelectorAll('textarea.hw').forEach(ta=>{
-    ta.addEventListener('input',()=>{ flushHwInputs(); fitHwFonts(); saveLater(); });
-    ta.addEventListener('blur',()=>{ if(flushHwInputs()) save(); });
+    ta.addEventListener('input',e=>{ flushHwInputs(true); fitHwFonts(); saveLater();
+      if(e && e.isComposing) return;                       /* 输入法组字中先别动布局，免得打断候选框 */
+      clearTimeout(initHwBar._lt);
+      initHwBar._lt=setTimeout(()=>{ layoutHwQuad({growOnly:true}); fitHwFonts(); },500); });
+    ta.addEventListener('blur',()=>{ if(flushHwInputs(true)) save(); layoutHwQuad(); fitHwFonts(); });
   });
-  window.addEventListener('resize',()=>{ clearTimeout(initHwBar._t); initHwBar._t=setTimeout(fitHwFonts,180); });
+  window.addEventListener('resize',()=>{ clearTimeout(initHwBar._t); initHwBar._t=setTimeout(()=>{ layoutHwQuad(); fitHwFonts(); },180); });
 })();
 
 
@@ -4638,19 +5043,35 @@ function renderGachaStuGrid(){
   const grid=$('#gachaStuGrid'); if(!grid) return; grid.innerHTML='';
   const tgt=gachaTarget();
   const curSid=tgt.sid;
-  // 按座位顺序（seatBase）排列，不足36个用学生列表补齐
-  const ordered=[];
-  if(state.seatBase && state.seatBase.length){
-    state.seatBase.forEach(sid=>{ if(sid!==null) ordered.push(sid); });
+  /* 2026-11-24 修：原来把空位（null）过滤掉再重排，学生整体左移 →
+     第 6 行「某生(4组)」跑到第 1 列、「某生(1组)」跑到第 4 列，看着像"组是乱的"。
+     现在保留空位占位，列与座位表严格一一对应：最右列＝1组、最左列＝6组。 */
+  const display=(state.seatBase && state.seatBase.length)
+    ? state.seatBase.slice(0,36)                       /* 原样保留 null 占位 */
+    : state.students.slice(0,36).map(s=>s.id);
+  if(!state.seatBase || !state.seatBase.length){
+    state.students.forEach(s=>{ if(!display.includes(s.id) && display.length<36) display.push(s.id); });
   }
-  state.students.forEach(s=>{ if(!ordered.includes(s.id)) ordered.push(s.id); });
-  // 最多显示36个
-  const display=ordered.slice(0,36);
   display.forEach((sid,idx)=>{
+    if(sid===null || sid===undefined){
+      /* 空位：渲染占位，保证后面的同学不错列 */
+      const ph=document.createElement('div');
+      ph.className='gacha-stu-item is-empty';
+      ph.innerHTML='<span class="gsi-nm" style="opacity:.45">空位</span>';
+      grid.appendChild(ph);
+      return;
+    }
     const s=state.students.find(x=>x.id===sid); if(!s) return;
     const el=document.createElement('div');
     el.className='gacha-stu-item'+(sid===curSid?' active':'');
-    el.innerHTML=`<span class="gsi-no">${String(idx+1).padStart(2,'0')}</span><span class="gsi-nm">${s.name}</span>`;
+    /* 2026-11-24 修：原来显示 String(idx+1)（名单位次，不是学号）→ 学号与姓名对不上，找人困难。
+       改为真实学号 s.id+1，并补上小组标识（与座位页同一套 seatGroupNo）。 */
+    const _col = (state.seatBase && state.seatBase.indexOf(sid)>=0) ? (state.seatBase.indexOf(sid) % COLS) : -1;
+    const _gno = _col>=0 ? seatGroupNo(_col) : 0;
+    el.innerHTML=`<span class="gsi-no">${String(s.id+1).padStart(2,'0')}</span>`
+      + `<span class="gsi-nm">${escHtml(s.name)}</span>`
+      + (_gno? `<span class="gsi-g">${_gno}组</span>` : '');
+    el.title=`${String(s.id+1).padStart(2,'0')} ${s.name}` + (_gno? ` · ${_gno}组` : '') + ` · ${s.score}分`;
     applyGroupTint(el, groupColorOfSid(sid));
     el.addEventListener('click',()=>{
       $('#gachaFor').value=s.id;
@@ -4725,6 +5146,10 @@ function renderGachaOdds(tgt){
 }
 function renderAlbum(){
   const wrap=$('#gachaAlbum'); if(!wrap) return; wrap.innerHTML='';
+  /* 2026-11-24 修：原来 28 张卡直接塞进 #gachaAlbum（display:block）→ 竖排约 2500px，
+     底部可视只有 184px → 滚动条常态存在且拇指极细，看着像"一直在闪/自己滚"。
+     这里补上设计里本就有、却一直没被创建的 .album 网格容器。 */
+  const grid=document.createElement('div'); grid.className='album';
   const tgt=gachaTarget();
   cardPool().forEach(c=>{
     const cnt=c.type==='score'? 0 : (tgt.cards[c.id]||0);
@@ -4734,8 +5159,9 @@ function renderAlbum(){
     cell.innerHTML = cnt
       ? `<div class="rc-emoji">${c.icon}</div><div class="cname">${c.name}</div><div class="cr r-${c.rar}">${c.rar} ×${cnt}</div>${typeTag}<div class="rc-desc">${c.desc}</div>`
       : `<div class="rc-emoji" style="filter:grayscale(1);opacity:.4">${c.icon}</div><div class="cname">${c.type==='score'?c.name:'???'}</div><div class="cr r-${c.rar}">${c.rar}</div>${typeTag}`;
-    wrap.appendChild(cell);
+    grid.appendChild(cell);
   });
+  wrap.appendChild(grid);
 }
 /* 我的权益：当前学生名下卡片一览 + 使用核销 */
 function renderPriv(){
@@ -5216,7 +5642,7 @@ function renderPK(){
     b.className='pk-task'+(pkSelTask===i?' sel':'');
     b.innerHTML=`<span class="tdot" style="background:${taskColor(i)}"></span>${t.name}<span class="pts" data-t="p" title="点一下＝改这一项的加分值（现在每人每次 +${t.pts}）">+${t.pts}</span>`+
       (fixed?'':'<span class="pk-tool" data-t="e" title="改名该自定义任务">✎</span><span class="pk-tool" data-t="d" title="删除该自定义任务">✕</span>');
-    b.title=(fixed?'固定任务（不能改名/删除，点分值可改分）':'自定义任务（可✎改名/✕删除，点分值可改分）')+'：先点任务，再点完成的同学；每人每项只能加一次，全组完成就发射🚀';
+    b.title=(fixed?'固定任务（不能改名/删除，点分值可改分）':'自定义任务（可✎改名/✕删除，点分值可改分）')+'：先点任务，再点完成的同学（再点同一个人＝取消这一项）；全组完成就发射🚀';
     b.addEventListener('click',()=>{ pkSelTask=(pkSelTask===i?null:i); renderPK(); });
     tw.appendChild(b);
     const pb=b.querySelector('[data-t="p"]');
@@ -5274,9 +5700,15 @@ function renderPK(){
         blk.title=doneNames[ki]||'完成项目';
         bar.appendChild(blk);
       });
-      row.title=(s?s.name:'')+(painted?('（已做：'+doneNames.join('、')+'；点击取消最近一项）'):(pkSelTask!==null?('（点我完成「'+state.pk.tasks[pkSelTask].name+'」）'):'（先点上方一个任务）'));
+      const curName=(pkSelTask!==null&&state.pk.tasks[pkSelTask])?state.pk.tasks[pkSelTask].name:'';
+      const curDone=!!(curName && (gd[sid]||{})[curName]);
+      row.title=(s?s.name:'')+(doneNames.length?('（已做：'+doneNames.join('、')+'）'):'')
+        +(pkSelTask!==null
+            ?('（'+(curDone?('已加上「'+curName+'」，再点取消'):('点一下＝加上「'+curName+'」'))+'）')
+            :'（先在顶上点一个任务）');
       row.addEventListener('click',()=>{
-        if(pkSelTask!==null) awardPK(g.id,sid);
+        /* 2026-12-01：选中任务时一律 toggle —— 点错名字再点一下就撤，不必先去取消任务 */
+        if(pkSelTask!==null) togglePK(g.id,sid);
         else if(painted) unlightCell(g.id,sid);
         else toast('先点上方一个任务，再点完成的同学～');
       });
@@ -5291,10 +5723,27 @@ function renderPK(){
       const chip=document.createElement('span');
       chip.className='pk-chip'+(painted?' painted':'')+(pkSelTask!==null&&!painted?' pointable':'');
       chip.textContent=(s?s.name:'?');
-      if(painted){ chip.style.borderColor=colors[0]; chip.style.background=colors[0]+'26'; }
-      chip.title=(s?s.name:'')+(painted?('（已做：'+Object.keys(gd[sid]||{}).join('、')+'；点击取消最近一项）'):(pkSelTask!==null?('（点我完成「'+state.pk.tasks[pkSelTask].name+'」）'):'（先点上方一个任务）'));
+      const chipDoneNames=Object.keys(gd[sid]||{});
+      if(painted){
+        /* 名字卡自己也变成一条色带：完成几项就有几段颜色，和那一行的色条一一对应。
+           以前只给 colors[0] 铺一层 15% 的淡底，远看根本看不出"加上了没有"。 */
+        const n=colors.length;
+        if(n>1){
+          const grad=colors.map((c,i)=>c+'59 '+(i*100/n).toFixed(2)+'% '+((i+1)*100/n).toFixed(2)+'%').join(',');
+          chip.style.background='linear-gradient(90deg,'+grad+')';
+        }else{
+          chip.style.background=colors[0]+'4d';
+        }
+        chip.style.borderColor=colors[0];
+      }
+      const chipCur=(pkSelTask!==null&&state.pk.tasks[pkSelTask])?state.pk.tasks[pkSelTask].name:'';
+      const chipCurDone=!!(chipCur && (gd[sid]||{})[chipCur]);
+      chip.title=(s?s.name:'')+(chipDoneNames.length?('（已做：'+chipDoneNames.join('、')+'）'):'')
+        +(pkSelTask!==null
+            ?('（'+(chipCurDone?('已加上「'+chipCur+'」，再点取消'):('点一下＝加上「'+chipCur+'」'))+'）')
+            :'（先在顶上点一个任务）');
       chip.addEventListener('click',()=>{
-        if(pkSelTask!==null) awardPK(g.id,sid);
+        if(pkSelTask!==null) togglePK(g.id,sid);
         else if(painted) unlightCell(g.id,sid);
         else toast('先点上方一个任务，再点完成的同学～');
       });
@@ -5374,6 +5823,53 @@ function launchRocket(gid,ti){
   ov.addEventListener('click',kill);
   setTimeout(kill,5800);
 }
+/* ---------- 竞赛页：点名字＝切换「当前任务」的色条（2026-12-01） ----------
+   用户诉求：「点击学生名字卡就加上颜色条，再点击就取消。这样学生如果点错了名字，
+   可以通过反复点击实现撤销和确认。」
+   以前的写法是 on 时才 awardPK：选中任务后点已加过分的学生，只会弹
+   "已经加过分了，每人每项只能一次"，**根本撤不掉** —— 必须先去顶部把任务取消选中，
+   再回来点名字才能撤，而且撤的是"最近一项"而不是"刚才点错的那一项"。
+   现在改成 toggle：同一个位置反复点，就在「加上 / 撤掉这一项」之间来回切。 */
+function togglePK(gid,sid){
+  if(pkSelTask===null) return false;
+  const t=state.pk.tasks[pkSelTask]; if(!t) return false;
+  const gd=(state.pk.done||{})[gid]||{};
+  const sd=gd[sid]||{};
+  if(sd[t.name]) return revokePK(gid,sid,t.name);   /* 这一项已有 → 撤掉 */
+  awardPK(gid,sid); return true;                    /* 这一项还没有 → 加上 */
+}
+/* 精确撤销「某位同学的某一项」。不能等价于 unlightCell（那是撤"该生最近一条"）：
+   学生可能先做语文、再做数学，现在选中的是语文，要撤的就该是语文那一条。 */
+function revokePK(gid,sid,taskName){
+  const gd=(state.pk.done||{})[gid];
+  const sd=gd&&gd[sid];
+  if(!sd||!sd[taskName]) return false;
+  const t=(state.pk.tasks||[]).filter(x=>x.name===taskName)[0];
+  /* 在账本里精确找「这位同学 + 这一项」的最后一条 —— 不能用 log.pop()：
+     中间大概率夹着别人或别的任务的记录，撤错人比撤不掉更麻烦。 */
+  let idx=-1;
+  for(let i=state.pk.log.length-1;i>=0;i--){
+    const L=state.pk.log[i];
+    if(L.gid===gid && L.sid===sid && L.task===taskName){ idx=i; break; }
+  }
+  let dPts=(t&&t.pts)||0;
+  if(idx>=0){
+    const L=state.pk.log[idx];
+    dPts=Number(L.dPts)||0;
+    state.pk.log.splice(idx,1);
+    if(L.d && state.pkDaily && state.pkDaily[L.d])
+      state.pkDaily[L.d][gid]=Math.max(0,(state.pkDaily[L.d][gid]||0)-dPts);
+  }
+  /* 账本里找不到（老数据/被手工清过 log）就按当前分值扣，至少不让分数凭空留着 */
+  state.pk.points[gid]=Math.max(0,(state.pk.points[gid]||0)-dPts);
+  delete sd[taskName];
+  if(!Object.keys(sd).length) delete gd[sid];
+  save(); renderPK();
+  const g=state.pk.groups.filter(x=>x.id===gid)[0];
+  const st=state.students.filter(x=>x.id===sid)[0];
+  toast('↩ 已取消「'+taskName+'」：'+(g?(g.id+1)+'组'+g.name+'·':'')+(st?st.name:'')+(dPts?' -'+dPts+' 分':''));
+  return true;
+}
 // 取消某生最近一次完成（熄灭对应色块份额）
 function unlightCell(gid,sid){
   for(let i=state.pk.log.length-1;i>=0;i--){
@@ -5451,15 +5947,20 @@ function taskHasDoneAt(ti){
 /* 改某项任务的加分值（语文/数学/英语默认 2 分，也可自定义；作业/安静/卫生等同样可改） */
 function setPKTaskPts(i){
   const t=state.pk.tasks[i]; if(!t) return;
-  const v=prompt('「'+t.name+'」每完成一人加几分？（填 1~99）\n\n· 默认 2 分，随时可改\n· 已经点亮的同学会按新分值重新计算', t.pts);
+  const v=prompt('「'+t.name+'」每完成一人加几分？（填 1~99）\n\n· 默认 2 分，随时可改\n· 只影响之后新点的同学；已经点亮的仍按当时的分值，不会被改', t.pts);
   if(v===null) return;
   const pts=parseInt(v,10);
   if(isNaN(pts)) return;
   if(pts<1||pts>99){ toast('分值要填 1~99 之间'); return; }
+  const prev=t.pts;
   t.pts=pts; save(); renderPK();
   let cnt=0; const D=state.pk.done||{};
   Object.keys(D).forEach(g=>{ const gd=D[g]||{}; Object.keys(gd).forEach(sid=>{ if(gd[sid]&&gd[sid][t.name]) cnt++; }); });
-  toast('「'+t.name+'」已改为 +'+pts+(cnt?'（已点亮的 '+cnt+' 人会按新分值重算）':''));
+  /* 2026-12-02：这条提示以前写的是"已点亮的 N 人会按新分值重算"，但代码只数了人数、一分都没重算
+     —— 提示在骗人。选 B 方案：**不追溯**，已点亮的保留当时的分值（撤销时也按当时的分值扣，
+     因为扣的一直是账本里记下的 dPts），把话说清楚就行。 */
+  if(pts===prev){ toast('「'+t.name+'」仍是 +'+pts+'，未改动'); return; }
+  toast('「'+t.name+'」已改为 +'+pts+(cnt?'（已点的 '+cnt+' 人仍按原分值）':''));
 }
 function renamePKTask(i){
   const t=state.pk.tasks[i]; if(!t) return;
@@ -7052,8 +7553,10 @@ $('#stuLayout').addEventListener('change',e=>{ state.stuLayout=e.target.value; s
 
 /* ===================== 标签切换 ===================== */
 function switchTab(name){
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
-  document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  /* 往日作业是作业页的子页，导航栏没有独立按钮 → 高亮"作业"，不让用户觉得"跑到不知道哪里去了" */
+  const navKey = (name==='hwhist') ? 'hw' : name;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===navKey));
+  document.querySelectorAll('#bottomNav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===navKey));
   document.querySelectorAll('section.tab').forEach(s=>s.classList.remove('active'));
   const tab=$('#tab-'+name); if(tab) tab.classList.add('active');
   if(name==='gacha') initGachaFor();
@@ -7066,9 +7569,27 @@ function switchTab(name){
   if(name==='word') renderWord();
   if(name==='duty') renderDuty();
   if(name==='sched') renderSchedule();
-  if(name==='hw') requestAnimationFrame(fitHwFonts);   /* 作业页显示出来后再算字号适配 */
+  if(name==='hw'){ renderHomework(); requestAnimationFrame(()=>{ layoutHwQuad(); fitHwFonts(); }); }   /* 2026-11-24：切进来要重渲染（历史/回填），再算字号 */
+  if(name==='hwhist') renderHwHist();
 }
 $('#tabs').addEventListener('click',e=>{ const btn=e.target.closest('button'); if(!btn)return; switchTab(btn.dataset.tab); });
+/* 往日作业页（2026-12-01）：进入 / 返回 / 搜索 / 删单天 */
+(function(){
+  const b=$('#hwHistBtn'); if(b) b.addEventListener('click',()=>{ flushHwInputs(true); switchTab('hwhist'); });
+  const back=$('#hwhBack'); if(back) back.addEventListener('click',()=>switchTab('hw'));
+  const se=$('#hwhSearch');
+  if(se){ let t=null; se.addEventListener('input',()=>{ clearTimeout(t); t=setTimeout(renderHwHist,180); }); }
+  const list=$('#hwhList');
+  if(list) list.addEventListener('click',e=>{
+    const btn=e.target.closest('.hwh-del'); if(!btn) return;
+    const day=btn.dataset.day; if(!day) return;
+    if(!confirm('确定删除 '+day+' 的作业记录吗？\n\n删除后这一天的四科作业内容会一起清空，无法撤销。')) return;
+    try{ delete state.homework[day]; }catch(e){}
+    save();
+    renderHwHist();
+    if(typeof toast==='function') toast('已删除 '+day+' 的作业');
+  });
+})();
 $('#bottomNav').addEventListener('click',e=>{ const btn=e.target.closest('button'); if(!btn)return; switchTab(btn.dataset.tab); });
 function switchGachaTab(g){
   document.querySelectorAll('.gacha-tabs-new button').forEach(x=>x.classList.toggle('active', x.dataset.g===g));
@@ -7241,7 +7762,7 @@ function saveSeatPlan(i){
   state.seatPlans[i]={base:state.seatBase.slice(), at:Date.now()};
   state.seatBaseDate=fmtDate(mondayOf(new Date())); state.seatRotation=0;   /* 与老「初始座位」一致：锁定本周为轮换起点 */
   _seatPlanSel=null;
-  save(); renderSeating();
+  save(); rerenderAll();   /* 2026-11-24：原来只刷座位页，积分页/竞赛分组不跟着变；改为一并刷新 */
   toast('已保存到方案'+SEAT_PLAN_MARK[i]+'（点这个号码就能随时切回来）',6000);
 }
 function askSaveSeatPlan(){
@@ -7344,10 +7865,14 @@ $('#dutyBonus').addEventListener('click',()=>{
   const act=document.querySelector('#rankTabs button.active'); if(act) renderRankings(act.dataset.r);
   // 播放动画
   showDutyBonusAnimation(chips, pts);
-  // 禁用按钮防止重复加分
-  $('#dutyBonus').disabled=true;
-  $('#dutyBonus').style.opacity='0.5';
-  $('#dutyBonus').style.cursor='not-allowed';
+  // 防连点：临时禁用 1.5 秒后自动恢复
+  // ⚠️ 2026-11-18 修：原为 disabled=true 后永不恢复，点过一次就得刷新页面才能再用
+  const _db=$('#dutyBonus');
+  if(_db){
+    _db.disabled=true; _db.style.opacity='0.5'; _db.style.cursor='not-allowed';
+    clearTimeout(_db._reT);
+    _db._reT=setTimeout(()=>{ _db.disabled=false; _db.style.opacity=''; _db.style.cursor=''; }, 1500);
+  }
 });
 /* 值日加分动画 */
 function showDutyBonusAnimation(chips, pts){
@@ -7780,6 +8305,29 @@ function initDate(){
   save();   // 启动即落盘双保险（主存档+备份），避免任何改动前意外丢失
 }
 initDate(); applyAutoRotation(); rerenderAll();
+
+/* ===== 跨天看门狗（2026-11-12 修）=====
+   问题：todayStr()/weekday() 都是活的，但页面只在加载时算一次。
+   教室里程序常常整天不关（或浏览器"恢复上次页面"直接从缓存复活），
+   过了零点后：① 学生卡"今日 +N"仍是昨天的数 ② 值日/课表仍高亮昨天 ③ 座位不轮换。
+   做法：每 30 秒比一次日期；切回前台/pageshow/聚焦时也立即比一次。变了就整体重算。 */
+let _dayStamp = todayStr();
+function checkDayRollover(){
+  const now = todayStr();
+  if(now === _dayStamp) return;
+  const from = _dayStamp;
+  _dayStamp = now;
+  try{ applyAutoRotation(); }catch(e){ console.warn('轮换失败',e); }   // 座位按周轮换
+  try{ initDate(); }catch(e){ console.warn('日期刷新失败',e); }        // 顶栏"今天是…"、标题、页脚
+  try{ rerenderAll(); }catch(e){ console.warn('重渲染失败',e); }       // 今日积分/值日/课表/排行全部重算
+  try{ toast('📅 日期已切换到 '+now+'，今日积分、值日、课表已同步（原 '+from+'）', 6000); }catch(e){}
+}
+window.__checkDayRollover = checkDayRollover;   // 便于自检
+setInterval(checkDayRollover, 30000);           // 每 30 秒一次
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkDayRollover(); });
+window.addEventListener('pageshow', checkDayRollover);   // 兼容"从缓存恢复页面"
+window.addEventListener('focus', checkDayRollover);
+
 /* 数据双保险：按设置间隔自动保存（每次改动仍即时保存）+ 切走/关闭前再写一次 */
 let _autoTimer=null, _bkDir=null, _bkName='', _bkDb=null, _bkDenied=false;
 function updBkUi(){
@@ -7791,10 +8339,125 @@ function updBkUi(){
         : '自动备份会写进「'+(_bkName||'所选文件夹')+'」；本机浏览器仍同步保留一份')
     : '当前：本机浏览器（未选文件夹；也可随时用右上角 ⬇ 手动下载）';
 }
+/* ===================== 定点备份（2026-11-24） =====================
+   需求：周一到周五，每天下午 2 点自动生成一份数据备份，存到预设目录。
+   实现要点（因为网页不能后台运行）：
+     · 不做"准点闹钟"，而是「到点后补存」——只要当天到点后打开过程序（或有任何一次保存），
+       就立刻补一份当天的一次性档案，之后不再覆盖。
+     · 存两份：数据包-YYYY-MM-DD-14点.json（json）+ 换机包-YYYY-MM-DD-14点.html（可直接双击）
+     · 用 localStorage 记「今天已存过」，跨天自动重置；同一天重复调用不会重复写
+     · 只在周一到周五（可关）；保留 400 天
+   ========================================================================== */
+const BK_POINT_KEY = 'class_lastPointBk';
+function _bkPointDay(){
+  const d = new Date(), p = n => ('0' + n).slice(-2);
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function _bkPointCfg(){
+  return {
+    on: (state && state.bkPointOn !== false),
+    time: (state && /^\d{2}:\d{2}$/.test(state.bkPointTime || '')) ? state.bkPointTime : '14:00',
+    workdayOnly: (state && state.bkPointWorkday !== false)
+  };
+}
+function _bkPointDue(){
+  const c = _bkPointCfg();
+  if(!c.on) return false;
+  const d = new Date(), wd = d.getDay();
+  if(c.workdayOnly && (wd === 0 || wd === 6)) return false;
+  const hm = c.time.split(':'), hh = +hm[0], mm = +hm[1];
+  const nowMin = d.getHours() * 60 + d.getMinutes();
+  if(nowMin < hh * 60 + mm) return false;
+  let last = null;
+  try{ last = localStorage.getItem(BK_POINT_KEY); }catch(e){}
+  return last !== _bkPointDay();
+}
+function _bkPointMark(){
+  try{ localStorage.setItem(BK_POINT_KEY, _bkPointDay()); }catch(e){}
+}
+function _bkPointLabel(){
+  const c = _bkPointCfg();
+  const t = c.time.replace(':', '点').replace('点00', '点');
+  return t;
+}
+/* 状态显示 */
+function syncPointHint(){
+  const el = document.getElementById('pointHint');
+  if(!el) return;
+  const c = _bkPointCfg();
+  if(!c.on){ el.className = 'hint off'; el.textContent = '已关闭：不会生成定点备份'; return; }
+  let last = null;
+  try{ last = localStorage.getItem(BK_POINT_KEY); }catch(e){}
+  const today = _bkPointDay();
+  const d = new Date(), wd = d.getDay();
+  const isWeekend = (wd === 0 || wd === 6);
+  if(last === today){
+    el.className = 'hint on';
+    el.textContent = '✔ 今天（' + today + '）的 ' + c.time + ' 档已保存';
+    return;
+  }
+  if(c.workdayOnly && isWeekend){
+    el.className = 'hint off';
+    el.textContent = '今天周末，按设置不生成（下次：下周一 ' + c.time + '）';
+    return;
+  }
+  const hm = c.time.split(':'), nowMin = d.getHours() * 60 + d.getMinutes();
+  if(nowMin < (+hm[0]) * 60 + (+hm[1])){
+    el.className = 'hint wait';
+    el.textContent = '⏳ 今天的 ' + c.time + ' 档还没到时间（到点后打开程序即自动保存）';
+  }else{
+    el.className = 'hint wait';
+    el.textContent = '⏳ 已到时间，正在等待写入（需要先选备份文件夹）';
+  }
+}
+/* 真正写盘 */
+async function writePointBackup(force){
+  if(!_bkDir) return false;
+  if(!force && !_bkPointDue()) return false;
+  try{
+    if((await _bkDir.queryPermission({mode:'readwrite'})) !== 'granted'){
+      const p = await _bkDir.requestPermission({mode:'readwrite'});
+      if(p !== 'granted') return false;
+    }
+    const day = _bkPointDay();
+    const tag = _bkPointCfg().time.replace(':', '');
+    const json = JSON.stringify(state, null, 1);
+    /* json 档案 */
+    try{
+      const fh = await _bkDir.getFileHandle(classTag() + '数据包-' + day + '-' + tag + '.json', {create:true});
+      const w = await fh.createWritable(); await w.write(json); await w.close();
+    }catch(e){}
+    /* 换机包（可直接双击打开，不依赖程序文件） */
+    try{
+      const fh2 = await _bkDir.getFileHandle(classTag() + '换机包-' + day + '-' + tag + '.html', {create:true});
+      const w2 = await fh2.createWritable(); await w2.write(buildExportHtml()); await w2.close();
+    }catch(e){}
+    try{ await pruneBackups(classTag() + '数据包-20', '.json', 400); }catch(e){}
+    try{ await pruneBackups(classTag() + '换机包-20', '.html', 400); }catch(e){}
+    _bkPointMark();
+    syncPointHint();
+    try{ toast('⏰ 已生成今天的 ' + _bkPointCfg().time + ' 定点备份', 8000); }catch(e){}
+    return true;
+  }catch(e){ return false; }
+}
+/* 到点检查（启动 / 每次保存后 / 每 10 分钟） */
+let _bkPointChecking = false;
+function checkPointBackup(){
+  if(_bkPointChecking) return;
+  if(typeof _bkDir === 'undefined' || !_bkDir) { syncPointHint(); return; }
+  if(!_bkPointDue()) { syncPointHint(); return; }
+  _bkPointChecking = true;
+  writePointBackup(false).then(function(){ _bkPointChecking = false; })
+                         .catch(function(){ _bkPointChecking = false; });
+}
+
 function startAutoBackup(){
   if(_autoTimer) clearInterval(_autoTimer);
   const m=(state&&[1,5,10,30,60].includes(state.autoSaveMin))?state.autoSaveMin:5;
-  _autoTimer=setInterval(()=>{ if(state){ try{ save(); }catch(e){} } try{ writeBackupFile(); }catch(e){} }, m*60000);
+  _autoTimer=setInterval(()=>{ if(state){ try{ save(); }catch(e){} } try{ writeBackupFile(); }catch(e){} try{ checkPointBackup(); }catch(e){} }, m*60000);
+  /* 2026-11-24：单独的 10 分钟检查器，保证「到点后」不必等到下一个自动保存间隔 */
+  if(window._pointTimer) clearInterval(window._pointTimer);
+  window._pointTimer=setInterval(function(){ try{ checkPointBackup(); }catch(e){} }, 10*60000);
 }
 async function pruneBackups(prefix,ext,keep){   // 按文件名（含时间戳，字典序=时间序）只保留最近 keep 份
   const arr=[];
@@ -7813,6 +8476,19 @@ async function writeBackupFile(manual){
     // 自动保存：固定「最新」两份（覆盖式，便于随时识别与拷贝）
     const fh=await _bkDir.getFileHandle(classTag()+'数据包-最新.json',{create:true});
     const w=await fh.createWritable(); await w.write(json); await w.close();
+    /* ===== 2026-11-18 新增：每天自动留一份 =====
+       原逻辑只有「最新」这一个固定文件，每天覆盖同一个名字，
+       所以过了几天再看，文件夹里只剩一份"最新"，历史全无 ——
+       用户看到的"json 只到 11月9日"就是这么来的（那天之后没再手动点 💾）。
+       现在：每次自动备份同时写一份 班级数据-YYYY-MM-DD.json（当天覆盖当天，跨天新建）。
+       保留策略：只清理超过 400 天的，正常一学期不会删。 */
+    try{
+      const _d=new Date(), _p=n=>('0'+n).slice(-2);
+      const _day=_d.getFullYear()+'-'+_p(_d.getMonth()+1)+'-'+_p(_d.getDate());
+      const _dfh=await _bkDir.getFileHandle(classTag()+'数据包-'+_day+'.json',{create:true});
+      const _dw=await _dfh.createWritable(); await _dw.write(json); await _dw.close();
+      try{ await pruneBackups(classTag()+'数据包-20','.json',400); }catch(e){}
+    }catch(e){}
     try{
       const fh2=await _bkDir.getFileHandle('班级管理小助手-换机包-最新.html',{create:true});
       const w2=await fh2.createWritable(); await w2.write(buildExportHtml()); await w2.close();
@@ -7823,7 +8499,7 @@ async function writeBackupFile(manual){
         const w3=await fh3.createWritable(); await w3.write(json); await w3.close(); }catch(e){}
       try{ const fh4=await _bkDir.getFileHandle(exportFileName(),{create:true});
         const w4=await fh4.createWritable(); await w4.write(buildExportHtml()); await w4.close(); }catch(e){}
-      try{ await pruneBackups(classTag()+'数据包-20','.json',15); }catch(e){}
+      try{ await pruneBackups(classTag()+'数据包-20','.json',400); }catch(e){}   /* 2026-11-18：15 份太少，改为 400（约一学期） */
       try{ await pruneBackups('班级管理小助手-换机包-20','.html',5); }catch(e){}
     }
   }catch(e){ /* 非致命：写文件夹失败不影响本机保存 */ }
@@ -7863,6 +8539,7 @@ async function pickBackupDir(){
   }; rq.onerror=()=>{}; }catch(e){}
 })();
 startAutoBackup();
+setTimeout(function(){ try{ checkPointBackup(); }catch(e){} }, 4000);   /* 2026-11-24：启动后检查定点备份 */
 window.addEventListener('beforeunload',()=>{ if(state) try{ localStorage.setItem(KEY, JSON.stringify(state)); localStorage.setItem(KEY_BK, JSON.stringify(state)); }catch(e){} });
 document.addEventListener('visibilitychange',()=>{ if(document.hidden && state) try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} });
 
@@ -7891,9 +8568,20 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden && state) 
 (function(){
   const nav=$('#bottomNav'), grip=$('#fnGrip');
   if(!nav||!grip) return;
+  /* 2026-11-18 修：原样恢复坐标，若存档里是大屏位置(如 2200,1500)、现在用小窗打开，
+     导航会整个跑到屏幕外 → 用户以为"悬浮窗没了"。此处加越界判定，越界即回默认右下角。 */
   if(state.floatNav && typeof state.floatNav.x==='number' && typeof state.floatNav.y==='number'){
-    nav.style.left=state.floatNav.x+'px'; nav.style.top=state.floatNav.y+'px';
-    nav.style.right='auto'; nav.style.bottom='auto';
+    const _vw=window.innerWidth, _vh=window.innerHeight;
+    const _nw=nav.offsetWidth||130, _nh=nav.offsetHeight||130;
+    const _x=state.floatNav.x, _y=state.floatNav.y;
+    const _inView=(_x > -_nw+48 && _x < _vw-48 && _y > -_nh+48 && _y < _vh-48);
+    if(_inView){
+      nav.style.left=_x+'px'; nav.style.top=_y+'px';
+      nav.style.right='auto'; nav.style.bottom='auto';
+    }else{
+      state.floatNav=null;   // 越界：丢弃旧坐标，回到 CSS 默认的右下角
+      try{ save(); }catch(e){}
+    }
   }
   let sx,sy,ox,oy,pid=null,dragging=false;
   grip.addEventListener('pointerdown',e=>{
@@ -8019,7 +8707,28 @@ function setEditMode(on){
     rd.readAsText(f);
   });
   // 🗑 清空全部数据
-  const fr=$('#fullReset'); if(fr) fr.addEventListener('click',()=>{ if(confirm('清空全部数据并恢复初始？')){ state=defaultState(); save(); rerenderAll(); toast('已重置'); } });
+  /* 2026-11-24 加强保护：原来一句 confirm 就把全部数据抹掉（含所有每日积分），
+     误点一次就没了。现在先列出会删掉什么，并要求输入「清空」两字才执行。 */
+  const fr=$('#fullReset'); if(fr) fr.addEventListener('click',()=>{
+    const _d=Object.keys(state.daily||{}).length;
+    let _recs=0, _pts=0;
+    Object.keys(state.daily||{}).forEach(function(k){ const r=state.daily[k]||{};
+      _recs+=Object.keys(r).length; Object.keys(r).forEach(function(x){ _pts+=(+r[x])||0; }); });
+    let _cards=0; Object.keys(state.studentCards||{}).forEach(function(sid){
+      Object.keys(state.studentCards[sid]||{}).forEach(function(c){ _cards+=(+state.studentCards[sid][c])||0; }); });
+    const v=prompt('⚠️ 清空全部数据（不可撤销）\n\n'
+      +'将删除：\n'
+      +'· 每日积分记录 '+_d+' 天（'+_recs+' 条，合计 '+_pts+' 分）\n'
+      +'· '+state.students.length+' 人的累计积分\n'
+      +'· 抽卡记录 '+_cards+' 张\n'
+      +'· 座位 / 值日 / 课表 / 作业 / 古诗 等全部设置\n\n'
+      +'【先确认你已导出备份】右上角 ⬇ 可导出数据包。\n\n'
+      +'真要继续，请输入「清空」两个字：');
+    if(v!=='清空'){ toast('已取消，数据未变'); return; }
+    /* 2026-11-24：清空前留一份完整快照，万一误清可以从这里整份找回 */
+    try{ if(window.__CLASS_HEAL_SNAP_BEFORE__) window.__CLASS_HEAL_SNAP_BEFORE__('清空前'); }catch(e){}
+    state=defaultState(); save(); rerenderAll(); toast('已重置为初始状态');
+  });
   // ⤓ 收起 / ⛶ 全屏
   const mn=$('#btnMin'); if(mn) mn.addEventListener('click',()=>{ save(); if(document.fullscreenElement){ try{ document.exitFullscreen(); }catch(e){} } toast('已自动保存 ✓ 已退出全屏：Alt+Tab / 任务栏切到 PPT/桌面'); try{ window.resizeTo(430,280); window.moveTo(Math.max(0,(screen.availWidth||1600)-450),Math.max(0,(screen.availHeight||900)-320)); }catch(e){} setTimeout(()=>{ try{ window.blur(); }catch(e){} },80); });
   const fb=document.querySelector('#btnFull');
@@ -8031,6 +8740,26 @@ function setEditMode(on){
   const rd=$('#rankDate'); if(rd) rd.addEventListener('change',()=>{ document.querySelectorAll('#rankTabs button').forEach(x=>x.classList.remove('active')); renderRankings('pick'); });
   // 设置：自动保存间隔 / 积分默认排列 / 组数+1组方向
   const as=$('#setAutoSave'); if(as){ as.value=state.autoSaveMin||5; as.addEventListener('change',()=>{ const v=parseInt(as.value,10); if([1,5,10,30,60].includes(v)){ state.autoSaveMin=v; save(); startAutoBackup(); toast('自动保存间隔已改为每 '+v+' 分钟'); } }); }
+  /* 2026-11-24：定点备份设置 */
+  (function(){
+    const on=$('#setPointOn'), tm=$('#setPointTime'), wk=$('#setPointWorkday');
+    if(!on||!tm||!wk) return;
+    on.checked = (state.bkPointOn !== false);
+    tm.value = /^\d{2}:\d{2}$/.test(state.bkPointTime||'') ? state.bkPointTime : '14:00';
+    wk.checked = (state.bkPointWorkday !== false);
+    const push=()=>{
+      state.bkPointOn = on.checked;
+      state.bkPointTime = tm.value || '14:00';
+      state.bkPointWorkday = wk.checked;
+      save();
+      try{ syncPointHint(); }catch(e){}
+      toast('定点备份：'+(on.checked?('每天 '+state.bkPointTime+(wk.checked?'（周一~周五）':'（每天）')):'已关闭'));
+    };
+    on.addEventListener('change', push);
+    tm.addEventListener('change', push);
+    wk.addEventListener('change', push);
+  })();
+  try{ syncPointHint(); }catch(e){}
   const sl=$('#setScoreLayout'); if(sl){ sl.value=state.stuLayout||'seat'; sl.addEventListener('change',()=>{ state.stuLayout=sl.value; save(); renderStudents(); toast('积分默认排列已改为：'+sl.options[sl.selectedIndex].text); }); }
   ['#setClaimBtn','#btnClaim'].forEach(sel=>{ const b=$(sel); if(b) b.addEventListener('click',()=>doClaim()); });   // 设置页 + 积分页两个入口
   syncClaimUI();
@@ -8223,7 +8952,7 @@ function setEditMode(on){
     if(S.verifyOk===false) txt='⚠️ 本机保存异常，请点右上角 💾 导出';
     else txt='✓ 已自动保存 '+fmtT(S.lastSaveAt||Date.now());
     if(S.bound) txt += (S.needGrant? ' · 🔓 点页面恢复写入权限' : (S.lastWriteOk===false? ' · ⚠️ 文件写回失败' : (' · 已写回文件 '+(S.lastWriteAt?fmtT(S.lastWriteAt):'…'))));
-    else txt += ' · 未绑定文件（新加分未写进文件）';
+    else txt += ' · ⚠️ 未绑定文件：关机/还原会丢分，请点 🔗 绑定';
     e.textContent=txt;
     e.className='save-state '+(S.verifyOk===false?'sav-bad':(S.bound&&S.lastWriteOk!==false?'sav-ok':'sav-warn'));
   }
@@ -8397,7 +9126,13 @@ function setEditMode(on){
     }).catch(function(){ return done(false); });
   }
   function writeSelfFile(reason, verify){
-    if(!S.bound) return Promise.resolve(false);
+    /* 2026-11-18：原来 !S.bound 直接 return false，页面毫无反应，
+       老师以为"自动保存中"，其实文件根本没写。这里显式记账，让页脚/健康卡片暴露出来。 */
+    if(!S.bound){
+      S.lastWriteOk=false; S.lastWriteErr='未绑定程序文件（数据只在浏览器里）';
+      try{ renderHealth(); writeFooter(); }catch(e){}
+      return Promise.resolve(false);
+    }
     if(S.writing){ S.pending=true; return Promise.resolve(false); }
     S.writing=true;
     var h=null;
@@ -8586,26 +9321,302 @@ function setEditMode(on){
     var ok=dlFile(nm, JSON.stringify(pack,null,1), 'application/json;charset=utf-8');
     if(ok) toast('✅ 已导出「'+nm+'」：含 '+state.students.length+' 人全部数据（积分/座位/值日/课表/竞赛/古诗/单词…）',8000);
   }
-  function importPack(txt){
-    var st=parseStateFromAny(txt);
-    if(!validSt(st)){ toast('这个文件里没有班级数据：请选「⬇ 导出全部数据」产生的 .json，或带数据的程序文件',7000); return; }
-    var oldN=(hasS()&&state.students)?state.students.length:0, oldC=(hasS()&&state.className)||'（空）';
-    if(!confirm('导入确认\n\n将用文件里的数据【完全替换】本机现在的数据。\n\n文件：'+(st.className||'未命名')+' · '+st.students.length+' 人\n本机：'+oldC+' · '+oldN+' 人\n\n⛑ 如果本机现有数据还没导出备份，请先取消并点「⬇ 导出全部数据」。\n\n确定导入吗？')) return;
-    try{ localStorage.setItem(LS+'_prevmig', JSON.stringify(state)); }catch(e){}
-    try{ if(typeof syncCols==='function') syncCols(st.seatCols); }catch(e){}
-    state=st;
-    try{ st.__savedAt=Date.now(); }catch(e){}
-    try{ st.lastImportMeta={source:'json', at:Date.now(),
-      fp:(typeof settingsFingerprint==='function')?settingsFingerprint():'',
-      items:(typeof settingsItemFps==='function')?settingsItemFps():{}}; }catch(e){}
-    try{ localStorage.setItem(LS, JSON.stringify(st)); localStorage.setItem(LSB, JSON.stringify(st)); }catch(e){}
-    try{ if(typeof window.save==='function') window.save(); }catch(e){}
-    try{ if(typeof rerenderAll==='function') rerenderAll(); }catch(e){}
-    try{ if(typeof applyCustomText==='function') applyCustomText(); }catch(e){}
-    toast('✅ 已导入「'+(st.className||'')+'」'+st.students.length+' 人，正在刷新…',7000);
-    setTimeout(function(){ try{ location.reload(); }catch(e){} },700);
+  /* ===================== 2026-11-24：导入 = 恢复 + 合并 =====================
+     原来的导入是【完全替换】：拿一个几天前的包一导，大屏上这几天新加的分数、
+     座位、抽卡记录全被盖回去；而且替换后页面重载时，程序文件里的内嵌数据还可能
+     反压回来 → 表现为「导了也恢复不了 / 积分倒退」。
+     现在改成按字段合并，并从 daily 重算每人积分，保证「积分 = 明细之和」。 */
+  function _packDay(st){ try{ var ks=Object.keys((st&&st.daily)||{}); return ks.length?ks.sort().pop():''; }catch(e){ return ''; } }
+  function _packDays(st){ return Object.keys((st&&st.daily)||{}).length; }
+  function _packPts(st){
+    var t=0, d=(st&&st.daily)||{};
+    Object.keys(d).forEach(function(k){ var r=d[k]||{}; Object.keys(r).forEach(function(sid){ t+=(+r[sid]||0); }); });
+    return t;
   }
+  function _packCards(st){
+    var t=0, sc=(st&&st.studentCards)||{};
+    Object.keys(sc).forEach(function(sid){ Object.keys(sc[sid]||{}).forEach(function(c){ t+=(+sc[sid][c]||0); }); });
+    Object.keys((st&&st.collection)||{}).forEach(function(c){ t+=(+st.collection[c]||0); });
+    return t;
+  }
+  function _packSeats(st){ try{ return ((st&&st.seatPlans)||[]).filter(Boolean).length; }catch(e){ return 0; } }
+
+  /* 把 inc 合并进 cur（cur 优先），返回 {state, rep} */
+  function mergeImport(cur, inc){
+    var rep={ daysBefore:_packDays(cur), daysAfter:0, daysAdded:0,
+              ptsBefore:_packPts(cur), ptsAfter:0,
+              cardsBefore:_packCards(cur), cardsAfter:0, cardsAdded:0,
+              seatsBefore:_packSeats(cur), seatsAfter:0,
+              hwBefore:Object.keys((cur&&cur.homework)||{}).length, hwAfter:0,
+              rosterFixed:false, notes:[] };
+    var out = JSON.parse(JSON.stringify(cur || {}));
+
+    /* ① 名单：本机若还是出厂默认名单，用文件里的真名单覆盖 */
+    try{
+      var defNames=null;
+      if(typeof defaultState==='function'){
+        defNames={};
+        (defaultState().students||[]).forEach(function(x){ defNames[x.name]=1; });
+      }
+      var curNames=(out.students||[]).map(function(x){ return x.name; });
+      var allDefault = defNames && curNames.length && curNames.every(function(n){ return defNames[n]; });
+      if(allDefault && inc.students && inc.students.length){
+        out.students=JSON.parse(JSON.stringify(inc.students));
+        rep.rosterFixed=true;
+      }
+    }catch(e){}
+
+    /* ② daily：按日期并集。重叠的日期【整份】取自"较新的那个快照"——
+       因为程序支持「历史补记」，较新快照里旧日期的数值才是修正后的；
+       若按 sid 逐格混合，两次快照的数字会互相补位 → 实测多算 34 分（5732 vs 5698）。
+       判断谁更新：最后记录日 → 天数 → 总分（与 load() 的水位闸门同一套口径）。 */
+    var incNewer = false;
+    (function(){
+      var id0 = _packDay(inc), cd0 = _packDay(out);
+      if(id0 && cd0 && id0 !== cd0){ incNewer = id0 > cd0; return; }
+      var ic = _packDays(inc), cc = _packDays(out);
+      if(ic !== cc){ incNewer = ic > cc; return; }
+      incNewer = _packPts(inc) > _packPts(out);
+    })();
+    out.daily = out.daily || {};
+    var id = inc.daily || {};
+    Object.keys(id).forEach(function(day){
+      var src = id[day] || {};
+      if(!Object.keys(src).length) return;
+      if(incNewer) out.daily[day] = JSON.parse(JSON.stringify(src));   /* 文件更新 → 整天用文件的（含历史补记修正） */
+      else if(!out.daily[day]) out.daily[day] = JSON.parse(JSON.stringify(src));  /* 本机没有这一天 → 补进来 */
+    });
+
+    /* ③ 抽卡：同一张卡取较大值（能恢复被用掉的卡；重复导入不叠加） */
+    function maxNumMap(dst, src){
+      Object.keys(src || {}).forEach(function(k){
+        var b = src[k];
+        if(b && typeof b === 'object'){
+          dst[k] = dst[k] || {};
+          Object.keys(b).forEach(function(k2){
+            var vb=(+b[k2])||0, va=(+dst[k][k2])||0;
+            if(vb>va) dst[k][k2]=vb;
+          });
+        }else{
+          var v=(+b)||0;
+          if(v > ((+dst[k])||0)) dst[k]=v;
+        }
+      });
+    }
+    out.studentCards = out.studentCards || {};
+    Object.keys(inc.studentCards || {}).forEach(function(sid){
+      out.studentCards[sid] = out.studentCards[sid] || {};
+      Object.keys(inc.studentCards[sid] || {}).forEach(function(cid){
+        var vb=(+inc.studentCards[sid][cid])||0, va=(+out.studentCards[sid][cid])||0;
+        if(vb>va) out.studentCards[sid][cid]=vb;
+      });
+    });
+    out.collection = out.collection || {}; maxNumMap(out.collection, inc.collection || {});
+    out.pity       = out.pity || {};       maxNumMap(out.pity, inc.pity || {});
+    out.totalEarned= out.totalEarned || {};maxNumMap(out.totalEarned, inc.totalEarned || {});
+    out.maxLevel   = out.maxLevel || {};   maxNumMap(out.maxLevel, inc.maxLevel || {});
+    out.redeemed   = out.redeemed || {};
+    Object.keys(inc.redeemed || {}).forEach(function(k){ out.redeemed[k]=true; });
+
+    /* 卡池按 id 并集：老师自定义的卡不丢 */
+    try{
+      var pool = Array.isArray(out.cardPool) ? out.cardPool.slice() : [];
+      var seen = {};
+      pool.forEach(function(c){ if(c && c.id) seen[c.id]=1; });
+      (Array.isArray(inc.cardPool) ? inc.cardPool : []).forEach(function(c){
+        if(c && c.id && !seen[c.id]){ pool.push(c); seen[c.id]=1; }
+      });
+      if(pool.length) out.cardPool = pool;
+    }catch(e){}
+
+    /* ④ 座位：3 个方案槽补空；座位基表/行数缺了才用文件的 */
+    var sp = Array.isArray(out.seatPlans) ? out.seatPlans.slice() : [null,null,null];
+    var isp = Array.isArray(inc.seatPlans) ? inc.seatPlans : [];
+    for(var i=0;i<3;i++){ if(!sp[i] && isp[i]) sp[i] = isp[i]; }
+    out.seatPlans = sp;
+    if(!out.seatBase || !out.seatBase.length){ if(inc.seatBase) out.seatBase = inc.seatBase; }
+    if(!out.rows) out.rows = inc.rows;
+
+    /* ⑤ 值日：本机没排人就用文件的 */
+    try{
+      var hasPpl = function(g){
+        var n=0;
+        (g||[]).forEach(function(r){ (r||[]).forEach(function(v){ if(v>=0) n++; }); });
+        return n>0;
+      };
+      if(!hasPpl(out.dutyGrid) && hasPpl(inc.dutyGrid)) out.dutyGrid = inc.dutyGrid;
+      if((!out.dutyPositions || !out.dutyPositions.length) && inc.dutyPositions) out.dutyPositions = inc.dutyPositions;
+      if((!out.dutyCustom || !out.dutyCustom.length) && inc.dutyCustom && inc.dutyCustom.length) out.dutyCustom = inc.dutyCustom;
+      if(!out.dutyTeacher && inc.dutyTeacher) out.dutyTeacher = inc.dutyTeacher;
+    }catch(e){}
+
+    /* ⑥ 课表：本机还是出厂课表才用文件的；夏季/冬季两套按季补齐 */
+    try{
+      var sameDefault = false;
+      if(typeof DEFAULT_SCHED !== 'undefined'){
+        try{ sameDefault = JSON.stringify(out.schedule) === JSON.stringify(DEFAULT_SCHED); }catch(e){}
+      }
+      if((!out.schedule || sameDefault) && inc.schedule) out.schedule = inc.schedule;
+      if(!out.schedLayout && inc.schedLayout) out.schedLayout = inc.schedLayout;
+      out.schedSets = out.schedSets || {};
+      var iss = inc.schedSets || {};
+      ['summer','winter'].forEach(function(k){
+        if(!out.schedSets[k] && iss[k]) out.schedSets[k] = iss[k];
+      });
+      if(!out.schedNote || !Object.keys(out.schedNote).length){
+        if(inc.schedNote && Object.keys(inc.schedNote).length) out.schedNote = inc.schedNote;
+      }
+    }catch(e){}
+
+    /* ⑦ 作业：按日期并集，同一天本机有内容就用本机的 */
+    out.homework = out.homework || {};
+    var ih = inc.homework || {};
+    Object.keys(ih).forEach(function(d){
+      var cur = out.homework[d], src = ih[d] || {};
+      var subs = ['语文','数学','英语','其他'];
+      var hasCur = cur && subs.some(function(k){ return String(cur[k]||'').trim(); });
+      if(!hasCur){
+        var hasSrc = subs.some(function(k){ return String(src[k]||'').trim(); });
+        if(hasSrc) out.homework[d] = src;
+      }
+    });
+
+    /* ⑧ 可编辑说明文字：本机优先，缺的用文件的 */
+    out.customText = out.customText || {};
+    Object.keys(inc.customText || {}).forEach(function(k){
+      if(!(k in out.customText)) out.customText[k] = inc.customText[k];
+    });
+
+    /* ⑨ 竞赛：日常分本机优先；按日账本/已做记录并集 */
+    try{
+      if(!out.pk) out.pk = inc.pk;
+      if(out.pk && inc.pk){
+        out.pk.daily = out.pk.daily || {};
+        Object.keys(inc.pk.daily || {}).forEach(function(d){
+          if(!out.pk.daily[d]) out.pk.daily[d] = inc.pk.daily[d];
+        });
+        out.pk.done = out.pk.done || {};
+        Object.keys(inc.pk.done || {}).forEach(function(gid){
+          if(!out.pk.done[gid]) out.pk.done[gid] = inc.pk.done[gid];
+        });
+        if(!out.pk.tasks || !out.pk.tasks.length) out.pk.tasks = inc.pk.tasks;
+      }
+    }catch(e){}
+
+    /* ⑩ 其余字段：本机缺才用文件的 */
+    Object.keys(inc).forEach(function(k){
+      if(k === '__appliedMig' || k === 'lastImportMeta' || k === '__savedAt') return;
+      if(out[k] === undefined || out[k] === null || (Array.isArray(out[k]) && !out[k].length)){
+        out[k] = inc[k];
+      }
+    });
+
+    /* ⑪ 按 daily 重算每人积分（积分 = 明细之和） */
+    try{
+      (out.students || []).forEach(function(st){
+        var sum = 0, any = false;
+        Object.keys(out.daily || {}).forEach(function(d){
+          var r = out.daily[d] || {};
+          if(Object.prototype.hasOwnProperty.call(r, st.id)){ sum += (+r[st.id]||0); any = true; }
+        });
+        if(any) st.score = sum;
+      });
+    }catch(e){}
+
+    rep.daysAfter = _packDays(out);
+    rep.daysAdded = Math.max(0, rep.daysAfter - rep.daysBefore);
+    rep.ptsAfter  = _packPts(out);
+    rep.cardsAfter= _packCards(out);
+    rep.cardsAdded= Math.max(0, rep.cardsAfter - rep.cardsBefore);
+    rep.seatsAfter= _packSeats(out);
+    rep.hwAfter   = Object.keys(out.homework || {}).length;
+    return { state: out, rep: rep };
+  }
+
+  /* 落地：写本机 + 写绑定文件 + 写外置数据文件 + 就地重渲染（不 reload，
+     避免重载时被程序文件里的旧内嵌数据反压） */
+  function applyImport(st, mode){
+    try{ localStorage.setItem(LS + '_prevmig', JSON.stringify(state)); }catch(e){}
+    /* 2026-11-24：导入前留一份快照，导错了能退 */
+    try{ if(window.__CLASS_HEAL_SNAP_BEFORE__) window.__CLASS_HEAL_SNAP_BEFORE__('导入前'); }catch(e){}
+    try{ if(typeof syncCols === 'function') syncCols(st.seatCols || (state && state.seatCols)); }catch(e){}
+    state = st;
+    try{ st.__savedAt = Date.now(); }catch(e){}
+    try{
+      st.lastImportMeta = { source: mode, at: Date.now(),
+        fp:(typeof settingsFingerprint==='function')?settingsFingerprint():'',
+        items:(typeof settingsItemFps==='function')?settingsItemFps():{} };
+    }catch(e){}
+    try{ localStorage.setItem(LS, JSON.stringify(st)); localStorage.setItem(LSB, JSON.stringify(st)); }catch(e){}
+    try{ if(typeof window.save === 'function') window.save(); }catch(e){}
+    /* 把合并后的数据写回绑定的程序文件：文件里的内嵌数据变成最新，下次打开不会被旧快照反压 */
+    try{ if(window.__CLASS_PACK__ && window.__CLASS_PACK__.write) window.__CLASS_PACK__.write('import'); }catch(e){}
+    /* 写进外置数据文件夹（班级数据.json + 每天那份） */
+    try{ if(window.__CLASS_EXT__ && window.__CLASS_EXT__.flush) window.__CLASS_EXT__.flush(true); }catch(e){}
+    try{ if(typeof ensureSchedSets === 'function') ensureSchedSets(); }catch(e){}
+    try{ if(typeof ensureSeatPlans === 'function') ensureSeatPlans(); }catch(e){}
+    try{ if(typeof rerenderAll === 'function') rerenderAll(); }catch(e){}
+    try{ if(typeof applyCustomText === 'function') applyCustomText(); }catch(e){}
+    try{ if(typeof initDate === 'function') initDate(); }catch(e){}
+  }
+
+  function importPack(txt){
+    var inc = parseStateFromAny(txt);
+    if(!validSt(inc)){
+      toast('这个文件里没有班级数据：请选「⬇ 导出全部数据」产生的 .json，或带数据的程序文件', 7000);
+      return;
+    }
+    var hasLocal = hasS() && state && state.students && state.students.length &&
+                   (_packDays(state) > 0 || _packCards(state) > 0);
+
+    /* 本机没有数据 → 纯恢复（不再要求用户理解"替换/合并"） */
+    if(!hasLocal){
+      if(!confirm('恢复数据\n\n文件：' + (inc.className||'未命名') + ' · ' + inc.students.length + ' 人'
+        + '\n记录到：' + (_packDay(inc)||'（无每日积分）')
+        + '\n抽卡：' + _packCards(inc) + ' 张'
+        + '\n\n本机现在没有数据，将直接恢复成这个文件的内容。\n确定吗？')) return;
+      applyImport(inc, 'restore');
+      toast('✅ 已恢复「' + (inc.className||'') + '」' + inc.students.length + ' 人 · 抽卡 ' + _packCards(inc) + ' 张', 9000);
+      return;
+    }
+
+    /* 本机有数据 → 合并（保留双方，谁多留谁） */
+    var m = mergeImport(state, inc);
+    var r = m.rep;
+    var gainPts = r.ptsAfter - r.ptsBefore;
+    var msg = '导入（合并恢复）\n\n'
+      + '文件：' + (inc.className||'') + ' · ' + inc.students.length + ' 人 · 记录到 ' + (_packDay(inc)||'—') + '\n'
+      + '本机：' + (state.className||'') + ' · ' + state.students.length + ' 人 · 记录到 ' + (_packDay(state)||'—') + '\n\n'
+      + '合并后：\n'
+      + '· 积分 ' + r.ptsBefore + ' → ' + r.ptsAfter + (gainPts ? '（补回 ' + gainPts + ' 分）' : '（无变化）') + '\n'
+      + '· 抽卡 ' + r.cardsBefore + ' → ' + r.cardsAfter + ' 张' + (r.cardsAdded ? '（补回 ' + r.cardsAdded + ' 张）' : '') + '\n'
+      + '· 有积分的天数 ' + r.daysBefore + ' → ' + r.daysAfter + ' 天\n'
+      + '· 座位方案 ' + r.seatsBefore + ' → ' + r.seatsAfter + '/3\n'
+      + '· 作业记录 ' + r.hwBefore + ' → ' + r.hwAfter + ' 天\n'
+      + (r.rosterFixed ? '· 名单：已恢复为文件里的真实姓名\n' : '')
+      + '\n规则：重叠的日期整份取自较新的那份快照（这样历史补记才不会被旧值顶掉）；'
+      + '\n卡片取较大值（期间用掉的会补回）；本机更晚的日期一律保留。\n\n确定合并吗？';
+    if(!confirm(msg)) return;
+
+    applyImport(m.state, 'merge');
+    toast('✅ 已合并：积分 ' + r.ptsBefore + '→' + r.ptsAfter
+      + (r.cardsAdded ? '，抽卡 +' + r.cardsAdded + ' 张' : ''), 9000);
+  }
+
+  /* 保留"完全替换"入口（极少用：确认要用旧包的状态覆盖本机时） */
+  function importPackReplace(txt){
+    var st = parseStateFromAny(txt);
+    if(!validSt(st)){ toast('这个文件里没有班级数据', 7000); return; }
+    if(!confirm('完全替换（危险）\n\n将用文件里的数据覆盖本机，本机较新的记录会丢失。\n\n'
+      + '文件：' + (st.className||'') + ' · 记录到 ' + (_packDay(st)||'—') + '\n'
+      + '本机：' + ((state&&state.className)||'') + ' · 记录到 ' + (_packDay(state)||'—')
+      + '\n\n一般应该用「导入（合并）」。确定要完全替换吗？')) return;
+    applyImport(st, 'replace');
+    toast('已完全替换为文件里的数据', 7000);
+  }
+
   window.importPack = importPack;
+  window.importPackReplace = importPackReplace;
   function pickFile(accept, desc, exts){
     if(window.showOpenFilePicker){
       return window.showOpenFilePicker({ multiple:false, types:[{description:desc,accept:accept}] })
@@ -8841,7 +9852,15 @@ function runSelfTest(){
     /* 设置面板打开时刷新健康度 */
     on('btnGear','click',function(){ setTimeout(function(){ renderHealth(); },80); });
     /* 右侧 💾：显式保存时，除原有导出外，立即把数据写回绑定的程序文件 */
-    on('btnSave','click',function(){ if(S.bound) setTimeout(function(){ writeSelfFile('manual',true); },1200); });
+    on('btnSave','click',function(){
+    /* 2026-11-18：未绑定时原来啥也不做，老师以为存好了。改为明确提示。 */
+    if(!S.bound){
+      toast('⚠️ 还没绑定文件：数据只存在浏览器里，请先点「🔗 绑定程序文件」',4500);
+      try{ rebindNotice(); }catch(e){}
+      return;
+    }
+    setTimeout(function(){ writeSelfFile('manual',true); },1200);
+  });
 
     /* ⬇ 导出全部数据：换成带元信息的完整数据包（不再只导原始 state） */
     var eb=el('exportBtn');
@@ -8886,14 +9905,24 @@ function runSelfTest(){
      → 常驻告警条：不重新绑定，当天新加的积分关机就会丢。文件里以前的数据不受影响。 */
   function rebindNotice(){
     if(S.bound) return;
+    /* ===== 2026-11-18 修根因 =====
+       原逻辑：var nm=state.lastBindName; if(!nm) return;   // 没绑过就不提醒
+       问题：lastBindName 存在 localStorage，而文件句柄存在 IndexedDB —
+             教室还原卡【同时清掉两者】。于是"绑定过但被清了"会被误判成"从未绑定"，
+             不弹任何提醒，老师以为还在自动保存，实际新加分只留在浏览器里，
+             第二天再被清一次 → 全部数据凭空消失（这就是"突然什么都不记得了"）。
+       改为：只要当前没有绑定就提醒，与历史标记无关；每次会话只提醒一次（内存标记，不落盘）。 */
+    if(window.__rebindNoticed) return;
+    window.__rebindNoticed=true;
     var nm='';
     try{ nm=(typeof state!=='undefined' && state && state.lastBindName)||''; }catch(e){}
-    if(!nm) return;   /* 从来没绑定过 → 不弹（保持新机器的友好引导） */
-    showAlert('warn','📌 今天还没绑定文件（上次绑定「'+nm+'」）',
-      '<b>点右边「🔗 绑定程序文件」绑一下，今天新加的分才不会丢。</b><br>'
-      +'· 现在没绑定：新加分只存在浏览器里，关机可能丢<br>'
-      +'· 文件里以前的数据不受影响，绑定后接着用<br>'
-      +'· 操作：点按钮 → 选中这个程序文件 → 弹窗里点"允许"',
+    var title = nm ? ('📌 今天还没绑定文件（上次绑定「'+nm+'」）') : '📌 还没有绑定程序文件';
+    showAlert('warn', title,
+      '<b>点右边「🔗 绑定程序文件」，选中这个程序文件本身，弹窗里点"允许"。</b><br>'
+      +'· 不绑定：新加的积分只存在浏览器里，<b>关机或系统还原后会全部丢失</b><br>'
+      +'· 绑定后：每次改动都会自动写回这个文件，第二天打开自动读回<br>'
+      +'· 教室电脑有还原卡，<b>每天开机都要重新绑一次</b>（浏览器安全规定，无法跳过）<br>'
+      +'· 也可以随时点右上角 <b>⬇</b> 导出数据包备份到 U 盘',
       {sticky:true});
   }
 
@@ -9168,6 +10197,1252 @@ function syncLangUI(){
 })();
 /* 测试/自检接口 */
 window.__I18N__={ apply:applyLang, set:setLang, cur:curLang, dict:I18N_DICT, pat:I18N_PAT };
+
+/* ==========================================================================
+   数据自愈系统（v2 · 2026-11-24）
+   目标：以后不再需要任何外部「修复工具」，程序自己就能发现并修好数据问题。
+
+   三层能力：
+     ① 快照时间线——每天自动存一份完整数据；危险操作（导入/清空/换名单/
+        改组数/自愈）之前再存一份「操作前」快照。任何时候都能回滚。
+     ② 数据自检——一眼看到：有多少天积分、多少张卡、分数对不对得上、
+        有没有"一天吞掉多天"的异常。异常会直接标红并说明原因。
+     ③ 一键自愈——从本机所有历史数据（快照 + 各备份键）里挑最健康的那份，
+        以「只增不减」的方式合并回来：缺的日期补齐、卡取较大值、
+        按明细重算每人分数。不会再出现"要拿U盘找工具"的情况。
+
+   设计原则：
+     · 绝不替用户做"删数据"的决定——任何恢复都是合并，不覆盖更新的记录
+     · 任何写操作前先留快照，坏了能退
+     · 全程不依赖任何外部文件
+   ========================================================================== */
+(function(){
+  var DB = 'class_snapshots', STORE = 'snaps', DBVER = 1;
+  var KEEP_DAILY = 400;     /* 每天一份，留 400 天 */
+  var KEEP_BEFORE = 20;     /* 操作前快照留 20 份 */
+  var lastDailyKey = '';    /* 今天已存货标记（内存） */
+  var busy = false;
+
+  function $(id){ return document.getElementById(id); }
+  function toastx(m, ms){ try{ if(typeof toast==='function') toast(m, ms); }catch(e){} }
+  function isDate(k){ return /^\d{4}-\d{2}-\d{2}$/.test(k); }
+  function todayTag(){
+    var d = new Date(), p = function(n){ return ('0'+n).slice(-2); };
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  }
+
+  /* ---------------- IndexedDB ---------------- */
+  var _dbCache = null, _dbDead = false;   /* 缓存实例；一旦判定不可用就不再重试 */
+  function openDB(){
+    if(_dbCache){ return Promise.resolve(_dbCache); }
+    if(_dbDead){ return Promise.resolve(null); }
+    return new Promise(function(res){
+      var done=false; function fin(v){ if(!done){ done=true;
+        if(v){ _dbCache = v; } else { _dbDead = true; }
+        res(v);
+      } }
+      try{
+        var rq = indexedDB.open(DB, DBVER);
+        rq.onupgradeneeded = function(){
+          try{
+            var db = rq.result;
+            if(!db.objectStoreNames.contains(STORE)){
+              var st = db.createObjectStore(STORE, { keyPath:'id' });
+              st.createIndex('day', 'day', { unique:false });
+              st.createIndex('kind', 'kind', { unique:false });
+              st.createIndex('at', 'at', { unique:false });
+            }
+          }catch(e){}
+        };
+        rq.onsuccess = function(){ fin(rq.result); };
+        rq.onerror = function(){ fin(null); };
+        setTimeout(function(){ fin(null); }, 1000);   /* 1000ms 还没开就放弃，别拖住自愈 */
+      }catch(e){ fin(null); }
+    });
+  }
+  function tx(db, mode, fn){
+    return new Promise(function(res){
+      try{
+        var t = db.transaction(STORE, mode);
+        var r = fn(t.objectStore(STORE));
+        t.oncomplete = function(){ res(r && r.__v !== undefined ? r.__v : true); };
+        t.onerror = function(){ res(null); };
+        t.onabort = function(){ res(null); };
+      }catch(e){ res(null); }
+    });
+  }
+  function snapPut(rec){
+    return openDB().then(function(db){
+      if(!db) return false;
+      return tx(db, 'readwrite', function(st){ st.put(rec); return {__v:true}; }).then(function(){
+        /* 复用缓存实例，不关闭 */
+        return true;
+      });
+    });
+  }
+  function snapList(){
+    if(_dbDead) return Promise.resolve(fallbackList());
+    return openDB().then(function(db){
+      if(!db){
+        return fallbackList();
+      }
+      return new Promise(function(res){
+        var out=[];
+        try{
+          var t = db.transaction(STORE, 'readonly');
+          var g = t.objectStore(STORE).index('at').openCursor(null, 'prev');
+          g.onsuccess = function(){
+            var c = g.result;
+            if(c){
+              var v = c.value;
+              out.push({ id:v.id, at:v.at, day:v.day, kind:v.kind, reason:v.reason||'',
+                         days:v.meta.days, cards:v.meta.cards, pts:v.meta.pts,
+                         students:v.meta.students });
+              c.continue();
+            }else{
+              /* 复用缓存实例，不关闭 */
+              res(out);
+            }
+          };
+          g.onerror = function(){ /* 复用缓存实例，不关闭 */ res(out); };
+        }catch(e){ /* 复用缓存实例，不关闭 */ res(out); }
+      });
+    });
+  }
+  function snapGet(id){
+    return openDB().then(function(db){
+      if(!db) return fallbackGet(id);
+      return new Promise(function(res){
+        try{
+          var t = db.transaction(STORE, 'readonly');
+          var g = t.objectStore(STORE).get(id);
+          g.onsuccess = function(){ /* 复用缓存实例，不关闭 */ res(g.result||null); };
+          g.onerror = function(){ /* 复用缓存实例，不关闭 */ res(null); };
+        }catch(e){ /* 复用缓存实例，不关闭 */ res(null); }
+      });
+    });
+  }
+  function snapDel(ids){
+    if(!ids || !ids.length) return Promise.resolve();
+    return openDB().then(function(db){
+      if(!db) return;
+      return tx(db, 'readwrite', function(st){
+        ids.forEach(function(id){ try{ st.delete(id); }catch(e){} });
+        return {__v:true};
+      }).then(function(){ /* 复用缓存实例，不关闭 */ });
+    });
+  }
+
+  /* ---------------- 指标 ---------------- */
+  function metrics(st){
+    var m = { days:0, recs:0, pts:0, cards:0, owners:0, students:0, negative:0,
+              maxAvg:0, maxAvgDay:'', consistent:true, hasPool:false };
+    if(!st || !st.students){ m.consistent = false; return m; }
+    m.students = st.students.length;
+    var d = st.daily || {}, keys = Object.keys(d).filter(isDate);
+    m.days = keys.length;
+    var avgs = [];
+    keys.forEach(function(k){
+      var r = d[k] || {}, n = 0, s = 0;
+      Object.keys(r).forEach(function(sid){
+        var v = +r[sid]; if(!isFinite(v)) return;
+        n++; s += v; m.recs++;
+      });
+      m.pts += s;
+      if(n >= 5 && s > 0){
+        var a = s/n; avgs.push(a);
+        if(a > m.maxAvg){ m.maxAvg = a; m.maxAvgDay = k; }
+      }
+    });
+    /* 卡片 */
+    var sc = st.studentCards || {};
+    Object.keys(sc).forEach(function(sid){
+      var n = 0;
+      Object.keys(sc[sid]||{}).forEach(function(c){ n += (+sc[sid][c])||0; });
+      if(n > 0){ m.owners++; m.cards += n; }
+    });
+    Object.keys(st.collection||{}).forEach(function(c){ m.cards += (+st.collection[c])||0; });
+    m.hasPool = Array.isArray(st.cardPool) && st.cardPool.length > 0;
+    /* 分数与明细是否对得上 */
+    var sum = 0;
+    st.students.forEach(function(s){
+      var t = 0;
+      keys.forEach(function(k){
+        var r = d[k] || {};
+        if(Object.prototype.hasOwnProperty.call(r, s.id)) t += (+r[s.id])||0;
+      });
+      sum += t;
+    });
+    m.pts = sum;
+    var cards = 0;
+    st.students.forEach(function(s){ cards += (+s.score)||0; if((+s.score)<0) m.negative++; });
+    m.consistent = (cards === sum);
+    m.scoreSum = cards;
+    return m;
+  }
+
+  /* 异常日：人均 ≥50 且 ≥ 中位数×3（正常日每人 1~25 分） */
+  function anomalyDays(st){
+    var d = (st && st.daily) || {};
+    var arr = [];
+    Object.keys(d).filter(isDate).forEach(function(k){
+      var r = d[k] || {}, n = 0, s = 0;
+      Object.keys(r).forEach(function(sid){ var v=+r[sid]; if(!isFinite(v)) return; n++; s+=v; });
+      if(n >= 5 && s > 0) arr.push({ d:k, n:n, sum:s, avg:s/n });
+    });
+    if(arr.length < 3) return [];
+    var avgs = arr.map(function(x){ return x.avg; }).sort(function(a,b){ return a-b; });
+    var mid = Math.floor(avgs.length/2);
+    var med = avgs.length % 2 ? avgs[mid] : (avgs[mid-1]+avgs[mid])/2;
+    return arr.filter(function(x){ return x.avg >= 50 && x.avg >= med*3; });
+  }
+
+  /* ---------------- 收集本机所有历史来源 ---------------- */
+  var LOCAL_KEYS = [
+    ['class_helper_v1', '主存档'],
+    ['class_helper_v1_bak', '隐藏备份'],
+    ['class_helper_v1_bak_cards', '卡片保险'],
+    ['class_helper_v1_bak_premerge', '合并前'],
+    ['class_helper_v1_bak_dailymerge', '补积分前'],
+    ['class_helper_v1_bak_dailyfix', '修积分前'],
+    ['class_helper_v1_bak_restore', '一键修复前'],
+    ['class_helper_v1_prevmig', '导入前'],
+    ['class_helper_v1', '技能包存档']
+  ];
+  function localSources(){
+    var out = [];
+    LOCAL_KEYS.forEach(function(pair){
+      var raw = null;
+      try{ raw = localStorage.getItem(pair[0]); }catch(e){}
+      if(!raw) return;
+      var st = null;
+      try{ var o = JSON.parse(raw); if(o && o.students) st = o; }catch(e){}
+      if(!st) return;
+      var m = metrics(st);
+      out.push({ src:pair[0], label:pair[1], st:st, m:m, rank:m.days*1000 + m.cards });
+    });
+    return out;
+  }
+
+  /* ---------------- 快照 ---------------- */
+  var LS_SNAPS = 'class_snap_fallback';   /* DB 不可用时的兜底（只留最近 3 份精简版） */
+
+  function fallbackPut(rec){
+    try{
+      var arr = [];
+      try{ arr = JSON.parse(localStorage.getItem(LS_SNAPS) || '[]'); }catch(e){ arr = []; }
+      /* 精简：只保留恢复必需字段 */
+      var lean = {
+        id: rec.id, at: rec.at, day: rec.day, kind: rec.kind, reason: rec.reason,
+        meta: rec.meta,
+        state: {
+          className: rec.state.className,
+          students: rec.state.students,
+          daily: rec.state.daily,
+          studentCards: rec.state.studentCards,
+          collection: rec.state.collection,
+          cardPool: rec.state.cardPool
+        }
+      };
+      arr.unshift(lean);
+      arr = arr.slice(0, 3);
+      localStorage.setItem(LS_SNAPS, JSON.stringify(arr));
+      return true;
+    }catch(e){ return false; }
+  }
+  function fallbackList(){
+    try{
+      var arr = JSON.parse(localStorage.getItem(LS_SNAPS) || '[]');
+      return arr.map(function(x){
+        return { id:x.id, at:x.at, day:x.day, kind:x.kind, reason:x.reason||'',
+                 days:x.meta.days, cards:x.meta.cards, pts:x.meta.pts,
+                 students:x.meta.students, fromLS:true };
+      });
+    }catch(e){ return []; }
+  }
+  function fallbackGet(id){
+    try{
+      var arr = JSON.parse(localStorage.getItem(LS_SNAPS) || '[]');
+      for(var i=0;i<arr.length;i++){ if(arr[i].id===id) return arr[i]; }
+    }catch(e){}
+    return null;
+  }
+
+  function makeSnap(kind, reason){
+    var st;
+    try{ st = JSON.parse(JSON.stringify(state)); }catch(e){ return Promise.resolve(false); }
+    var m = metrics(st);
+    var rec = {
+      id: todayTag() + '_' + kind + '_' + Date.now(),
+      at: Date.now(),
+      day: todayTag(),
+      kind: kind,
+      reason: reason || '',
+      meta: m,
+      state: st
+    };
+    return snapPut(rec).then(function(ok){
+      if(!ok){ ok = fallbackPut(rec); }     /* DB 不可用 → 存 localStorage */
+      if(ok && kind === 'daily') lastDailyKey = todayTag();
+      return ok;
+    });
+  }
+
+  /* 每天一份：当天第一次保存时存 */
+  function ensureDailySnap(){
+    var d = todayTag();
+    if(lastDailyKey === d) return Promise.resolve(false);
+    return snapList().then(function(list){
+      var has = list.some(function(x){ return x.day === d && x.kind === 'daily'; });
+      if(has){ lastDailyKey = d; return false; }
+      lastDailyKey = d;   /* 先标记，避免并发重复 */
+      return makeSnap('daily', '每天自动');
+    }).then(function(r){
+      return prune().then(function(){ return r; });
+    });
+  }
+
+  /* 操作前快照（危险动作调用） */
+  function snapBefore(reason){
+    return makeSnap('before', reason || '').then(function(ok){
+      return prune().then(function(){ return ok; });
+    });
+  }
+
+  /* 清理：daily 留 400 天，before 留 20 份 */
+  function prune(){
+    return snapList().then(function(list){
+      var daily = list.filter(function(x){ return x.kind === 'daily'; });
+      var before = list.filter(function(x){ return x.kind === 'before'; });
+      var del = [];
+      /* list 已按 at 倒序 */
+      daily.slice(KEEP_DAILY).forEach(function(x){ del.push(x.id); });
+      before.slice(KEEP_BEFORE).forEach(function(x){ del.push(x.id); });
+      if(!del.length) return;
+      return snapDel(del);
+    });
+  }
+
+  /* ---------------- 诊断 ---------------- */
+  function diagnose(curSt, srcs, snaps){
+    var cur = curSt || state;
+    var m = metrics(cur);
+    var bad = anomalyDays(cur);
+    var issues = [], level = 'ok';
+
+    /* ① 卡片归零 */
+    var maxCards = 0, maxCardsLabel = '';
+    srcs.forEach(function(s){ if(s.m.cards > maxCards){ maxCards = s.m.cards; maxCardsLabel = s.label; } });
+    if(m.cards === 0 && maxCards > 0){
+      issues.push({ k:'cards', level:'bad',
+        text:'学生的卡全没了（现在 0 张，历史里有 '+maxCards+' 张）',
+        hint:'点下方「一键自愈」，从历史里补回来' });
+      level = 'bad';
+    }
+
+    /* ② 每日积分天数偏少 */
+    var maxDays = 0, maxDaysLabel = '';
+    srcs.forEach(function(s){ if(s.m.days > maxDays){ maxDays = s.m.days; maxDaysLabel = s.label; } });
+    if(m.days < 20 && maxDays > m.days + 5){
+      issues.push({ k:'days', level:'bad',
+        text:'每日积分只有 '+m.days+' 天，历史里最多有 '+maxDays+' 天（'+maxDaysLabel+'）',
+        hint:'点「一键自愈」把缺的日期补回来，总分不变' });
+      level = 'bad';
+    }
+
+    /* ③ 有异常日（一天吞掉多天） */
+    if(bad.length){
+      issues.push({ k:'anomaly', level:'bad',
+        text:'有 '+bad.length+' 天「人均偏高」：'
+          + bad.map(function(x){ return x.d+'（人均'+Math.round(x.avg)+'分）'; }).join('、')
+          + ' —— 这几天把很多天的分合在了一起',
+        hint:'点「一键自愈」按历史比例摊回每一天，总分不变' });
+      level = 'bad';
+    }
+
+    /* ④ 分数与明细对不上 */
+    if(!m.consistent){
+      issues.push({ k:'score', level:'warn',
+        text:'卡片上分数合计 '+m.scoreSum+' 分，与每日明细合计 '+m.pts+' 分对不上',
+        hint:'点「一键自愈」会按明细重算分数' });
+      if(level === 'ok') level = 'warn';
+    }
+
+    /* ⑤ 卡池缺失 */
+    if(m.cards > 0 && !m.hasPool){
+      issues.push({ k:'pool', level:'warn', text:'卡池是空的，图鉴会显示不出来', hint:'点「一键自愈」补回默认卡池' });
+      if(level === 'ok') level = 'warn';
+    }
+
+    /* ⑥ 有负分 */
+    if(m.negative > 0){
+      issues.push({ k:'neg', level:'warn',
+        text:'有 '+m.negative+' 人的分数是负的',
+        hint:'多由抽卡扣分引起；点「一键自愈」会按明细重算' });
+      if(level === 'ok') level = 'warn';
+    }
+
+    /* 找最健康的来源（用于自愈） */
+    var pool = srcs.slice();
+    snaps.forEach(function(s){
+      pool.push({ src:'snapshot:'+s.id, label:'快照 '+s.day+' '+s.kind, snapId:s.id,
+                  m:{ days:s.days, cards:s.cards, pts:s.pts },
+                  rank:(s.days||0)*1000 + (s.cards||0) });
+    });
+    pool.sort(function(a,b){ return b.rank - a.rank; });
+    var best = pool.length ? pool[0] : null;
+
+    return { m:m, bad:bad, issues:issues, level:level, best:best,
+             maxCards:maxCards, maxDays:maxDays, srcs:srcs, snaps:snaps };
+  }
+
+  /* ---------------- 自愈（合并式，只增不减） ---------------- */
+  var healing = false;
+  function heal(){
+    if(healing) return;
+    healing = true;
+    var cur;
+    try{ cur = JSON.parse(JSON.stringify(state)); }catch(e){ healing=false; return; }
+
+    Promise.all([ snapList(), Promise.resolve(localSources()) ]).then(function(r){
+      var snaps = r[0], srcs = r[1];
+      var dg = diagnose(cur, srcs, snaps);
+
+      if(!dg.issues.length){
+        healing = false;
+        toastx('✅ 数据已经很健康，不需要修复', 6000);
+        renderPanel();
+        return;
+      }
+
+      /* 收集候选来源的完整 state */
+      var getters = srcs.map(function(s){ return Promise.resolve(s); });
+      /* 快照需要单独读出完整 state */
+      var snapLoad = (dg.snaps || []).slice(0, 12).map(function(s){
+        return snapGet(s.id).then(function(full){
+          if(!full || !full.state) return null;
+          return { src:'snapshot:'+s.id, label:'快照 '+s.day+' '+s.kind, st:full.state, m:metrics(full.state),
+                   rank:(metrics(full.state).days)*1000 + metrics(full.state).cards };
+        });
+      });
+      return Promise.all([ Promise.resolve(srcs), Promise.all(snapLoad) ]).then(function(all){
+        var list = all[0].concat(all[1].filter(Boolean));
+        doHeal(cur, list, dg);
+      });
+    }).catch(function(e){
+      healing = false;
+      toastx('自愈失败：'+(e && e.message || e), 7000);
+    });
+
+    function doHeal(cur, list, dg){
+      /* 先存一份"修复前"快照 */
+      return snapBefore('自愈前').then(function(){
+        var newState = JSON.parse(JSON.stringify(cur));
+        var rep = { daysBefore:dg.m.days, daysAfter:0, cardsBefore:dg.m.cards, cardsAfter:0,
+                    ptsBefore:dg.m.pts, ptsAfter:0, scoreFixed:0, poolAdded:0, sources:0 };
+
+        /* ---- ① 卡池：按 id 并集 ---- */
+        newState.cardPool = Array.isArray(newState.cardPool) ? newState.cardPool.slice() : [];
+        var seen = {}; newState.cardPool.forEach(function(c){ if(c && c.id) seen[c.id]=1; });
+        list.forEach(function(s){
+          (s.st && s.st.cardPool || []).forEach(function(c){
+            if(c && c.id && !seen[c.id]){ newState.cardPool.push(c); seen[c.id]=1; rep.poolAdded++; }
+          });
+        });
+
+        /* ---- ② 卡片：取较大值 ---- */
+        newState.studentCards = newState.studentCards || {};
+        list.forEach(function(s){
+          var sc = (s.st && s.st.studentCards) || {};
+          Object.keys(sc).forEach(function(sid){
+            newState.studentCards[sid] = newState.studentCards[sid] || {};
+            Object.keys(sc[sid]||{}).forEach(function(cid){
+              var v = (+sc[sid][cid])||0, has = (+newState.studentCards[sid][cid])||0;
+              if(v > has) newState.studentCards[sid][cid] = v;
+            });
+          });
+          ['collection','pity'].forEach(function(f){
+            var m = (s.st && s.st[f]) || {};
+            newState[f] = newState[f] || {};
+            Object.keys(m).forEach(function(k){
+              var v = (+m[k])||0;
+              if(v > ((+newState[f][k])||0)) newState[f][k] = v;
+            });
+          });
+          rep.sources++;
+        });
+
+        /* ---- ③ 每日积分 ---- */
+        newState.daily = newState.daily || {};
+        var badSet = {}; dg.bad.forEach(function(x){ badSet[x.d] = 1; });
+
+        /* 挑一个"黄金来源"：daily 天数最多的那份（且不是全异常） */
+        var gold = null;
+        list.forEach(function(s){
+          if(!s.st || !s.st.daily) return;
+          var mm = metrics(s.st);
+          var bad2 = anomalyDays(s.st);
+          if(mm.days >= 5 && bad2.length === 0){
+            if(!gold || mm.days > metrics(gold.st).days) gold = s;
+          }
+        });
+        /* 没有完全干净的，就取天数最多的 */
+        if(!gold){
+          var maxD = -1;
+          list.forEach(function(s){
+            if(!s.st || !s.st.daily) return;
+            var mm = metrics(s.st);
+            if(mm.days > maxD){ maxD = mm.days; gold = s; }
+          });
+        }
+
+        /* 关键原则：**总分一分不动**。
+           顺序至关重要（2026-11-24 踩坑）：必须先「摊分」再「补日期」。
+           如果先补日期，摊分时就找不到"缺失日期"了（因为已经补上了），
+           异常日的大数会留在原地、补进来的 30 天又额外加分 → 总分翻倍（实测 5691→9574）。
+           正确顺序：① 把异常日那坨按参照比例摊到"本机原本缺失的日期"
+                     ② 再补那些摊分没覆盖到的日期
+                     ③ 异常日本身的份额已被摊走（spreadAnomaly 里会清掉） */
+        var refForSpread = (gold && gold.st.daily) ? gold.st.daily : {};
+        if(dg.bad.length){
+          /* 场景A：被压成一天 → 只摊分，**严格保总分**，不再额外补日期。
+             实测教训：摊分后再补日期，那几天会把参照的原始值加进来 → 总分多出 +5。 */
+          newState.daily = spreadAnomaly(newState, refForSpread);
+        }else if(gold){
+          /* 场景B：没有异常日、只是缺日期（如只剩几天正常记录）→ 直接补，这是真实缺失 */
+          var goldDaily = gold.st.daily || {};
+          var added = 0;
+          Object.keys(goldDaily).filter(isDate).forEach(function(d){
+            var src = goldDaily[d] || {};
+            if(!Object.keys(src).length) return;
+            if(!newState.daily[d]){ newState.daily[d] = JSON.parse(JSON.stringify(src)); added++; }
+          });
+          rep.daysFilled = added;
+        }
+
+        /* 清掉空日期 */
+        Object.keys(newState.daily).forEach(function(d){
+          var rec = newState.daily[d] || {}, keep = {};
+          Object.keys(rec).forEach(function(k){ if((+rec[k]||0) !== 0) keep[k] = rec[k]; });
+          if(Object.keys(keep).length) newState.daily[d] = keep;
+          else delete newState.daily[d];
+        });
+
+        /* ---- ④ 按明细重算分数 ---- */
+        (newState.students||[]).forEach(function(s){
+          var sum = 0, any = false;
+          Object.keys(newState.daily).forEach(function(d){
+            var r = newState.daily[d] || {};
+            if(Object.prototype.hasOwnProperty.call(r, s.id)){ sum += (+r[s.id])||0; any = true; }
+          });
+          if(any && s.score !== sum){ s.score = sum; rep.scoreFixed++; }
+        });
+
+        /* ---- 落地 ---- */
+        var after = metrics(newState);
+        rep.daysAfter = after.days; rep.cardsAfter = after.cards; rep.ptsAfter = after.pts;
+
+        state = newState;
+        try{ state.__savedAt = Date.now(); }catch(e){}
+        try{
+          var js = JSON.stringify(state);
+          localStorage.setItem('class_helper_v1', js);
+          localStorage.setItem('class_helper_v1_bak', js);
+        }catch(e){}
+
+        try{ if(typeof window.save === 'function') window.save(); }catch(e){}
+        try{ if(window.__CLASS_PACK__ && window.__CLASS_PACK__.write) window.__CLASS_PACK__.write('heal'); }catch(e){}
+        try{ if(window.__CLASS_EXT__ && window.__CLASS_EXT__.flush) window.__CLASS_EXT__.flush(true); }catch(e){}
+        try{ if(typeof rerenderAll === 'function') rerenderAll(); }catch(e){}
+        try{ if(typeof ensureSchedSets === 'function') ensureSchedSets(); }catch(e){}
+        try{ if(typeof ensureSeatPlans === 'function') ensureSeatPlans(); }catch(e){}
+        try{ if(typeof initDate === 'function') initDate(); }catch(e){}
+
+        healing = false;
+        renderPanel();
+
+        var msg = '✅ 已自愈\n\n'
+          + '每日积分：' + rep.daysBefore + ' → ' + rep.daysAfter + ' 天\n'
+          + '学生卡片：' + rep.cardsBefore + ' → ' + rep.cardsAfter + ' 张\n'
+          + '全班合计：' + rep.ptsBefore + ' → ' + rep.ptsAfter + ' 分'
+          + (rep.scoreFixed ? ('\n校正了 ' + rep.scoreFixed + ' 人的分数') : '')
+          + '\n\n如需退回：设置 → 数据自检 → 快照列表里点「自愈前」那份。';
+        try{ showAlert('ok', '✅ 数据已自愈', msg.replace(/\n/g,'<br>'), { sticky:false }); }catch(e){ toastx(msg, 12000); }
+      });
+    }
+  }
+
+  /* 把异常日的分数按参照比例摊回缺失日期（总分不变） */
+  function spreadAnomaly(st, refDaily){
+    var cur = JSON.parse(JSON.stringify(st.daily || {}));
+    var bad = anomalyDays(st);
+    if(!bad.length) return cur;
+    var badSet = {}; bad.forEach(function(x){ badSet[x.d] = 1; });
+    var refDays = Object.keys(refDaily || {}).filter(isDate);
+    var targets = refDays.filter(function(d){ return !cur[d] || badSet[d]; });
+    if(!targets.length) return cur;
+
+    var clsW = {}; targets.forEach(function(d){
+      var r = refDaily[d] || {}, s = 0;
+      Object.keys(r).forEach(function(k){ s += Math.abs((+r[k])||0); });
+      clsW[d] = s;
+    });
+
+    (st.students||[]).forEach(function(s){
+      var lump = 0;
+      bad.forEach(function(x){
+        var v = (+(((cur[x.d])||{})[s.id])) || 0;
+        if(v !== 0){ lump += v; if(cur[x.d]) delete cur[x.d][s.id]; }
+      });
+      if(lump === 0) return;
+      var w = {}, sumW = 0;
+      targets.forEach(function(d){
+        var a = Math.abs((+(((refDaily[d])||{})[s.id])) || 0);
+        w[d] = a; sumW += a;
+      });
+      if(sumW <= 0){ targets.forEach(function(d){ w[d] = clsW[d]||0; sumW += clsW[d]||0; }); }
+      if(sumW <= 0){ targets.forEach(function(d){ w[d] = 1; sumW += 1; }); }
+
+      var sign = lump < 0 ? -1 : 1, L = Math.abs(lump);
+      var chrono = targets.slice().sort();
+      var shares = {}, cumW = 0, prev = 0;
+      chrono.forEach(function(d){
+        cumW += w[d];
+        var ct = Math.round(L * (cumW/sumW));
+        var sh = ct - prev; prev = ct;
+        if(sh < 0) sh = 0;
+        shares[d] = sh;
+      });
+      var sum = 0; chrono.forEach(function(d){ sum += shares[d]; });
+      if(sum !== L){
+        var big = chrono.slice().sort(function(a,b){ return w[b]-w[a]; })[0];
+        if(big) shares[big] = Math.max(0, (shares[big]||0) + (L - sum));
+      }
+      /* 补零日：权重>0 却因四舍五入分到 0 的日期，从最大那天各挪 1 分过来。
+         否则"那天只有一两分"的小日子会被抹掉，天数就少一天（实测 41→40）。 */
+      var zeroDays = chrono.filter(function(d){ return (shares[d]||0) === 0 && w[d] > 0; });
+      zeroDays.forEach(function(zd){
+        var donor = chrono.slice().sort(function(a,b){ return (shares[b]||0)-(shares[a]||0); })[0];
+        if(donor && donor !== zd && (shares[donor]||0) > 1){ shares[donor] -= 1; shares[zd] = 1; }
+      });
+      chrono.forEach(function(d){
+        var sh = (shares[d]||0) * sign;
+        if(sh === 0) return;
+        cur[d] = cur[d] || {};
+        cur[d][s.id] = ((+cur[d][s.id])||0) + sh;
+      });
+    });
+    return cur;
+  }
+
+  /* ---------------- 面板 ---------------- */
+  function renderPanel(){
+    var box = $('healCard');
+    if(!box) return;
+    box.innerHTML = '<div class="heal-loading">正在检查数据…</div>';
+
+    Promise.all([ snapList(), Promise.resolve(localSources()) ]).then(function(r){
+      var snaps = r[0], srcs = r[1];
+      var dg = diagnose(null, srcs, snaps);
+      var m = dg.m;
+
+      var cls = dg.level === 'ok' ? 'ok' : (dg.level === 'warn' ? 'warn' : 'bad');
+      var icon = dg.level === 'ok' ? '✅' : (dg.level === 'warn' ? '⚠️' : '❌');
+      var title = dg.level === 'ok' ? '数据健康' :
+                  (dg.level === 'warn' ? '数据基本正常，有几处小问题' : '发现数据问题');
+
+      var h = [];
+      h.push('<div class="heal-head heal-'+cls+'">');
+      h.push('<div class="heal-title">'+icon+' '+title+'</div>');
+      h.push('<div class="heal-metrics">');
+      h.push('<span>每日积分 <b>'+m.days+'</b> 天</span>');
+      h.push('<span>学生卡片 <b>'+m.cards+'</b> 张（'+m.owners+' 人）</span>');
+      h.push('<span>全班合计 <b>'+m.pts+'</b> 分</span>');
+      h.push('<span>'+(m.consistent?'分数与明细 ✔ 一致':'<b style="color:#c0392b">分数与明细 ✗ 不一致</b>')+'</span>');
+      h.push('</div>');
+      h.push('</div>');
+
+      if(dg.issues.length){
+        h.push('<div class="heal-issues">');
+        dg.issues.forEach(function(it){
+          h.push('<div class="heal-issue '+it.level+'">'
+            + '<div class="hi-txt">'+esc(it.text)+'</div>'
+            + '<div class="hi-hint">'+esc(it.hint)+'</div></div>');
+        });
+        h.push('</div>');
+        h.push('<div class="srow"><button class="mini-btn" id="healGo" style="background:#e8f5ec;border-color:#2e7d32;font-weight:700;">🩺 一键自愈</button>'
+          + '<span class="hint">只增不减：缺的补齐、卡取较大值、按明细重算分数；动手前自动留一份快照</span></div>');
+      }else{
+        h.push('<div class="heal-ok-note">没有发现需要修复的问题。每天会自动留一份快照，随时可回滚。</div>');
+      }
+
+      /* 快照时间线 */
+      h.push('<div class="heal-snaps-title">📅 历史快照（每天一份，可回滚）</div>');
+      if(!snaps.length){
+        h.push('<div class="heal-empty">还没有快照。下次保存时会自动生成今天的。</div>');
+      }else{
+        h.push('<div class="heal-snaps">');
+        snaps.slice(0, 12).forEach(function(s){
+          var tag = s.kind === 'daily' ? '每天' : (s.reason || '操作前');
+          h.push('<div class="heal-snap">'
+            + '<div class="hs-day">'+esc(s.day)+'<span class="hs-kind">'+esc(tag)+'</span></div>'
+            + '<div class="hs-meta">'+s.days+' 天 · '+s.cards+' 张卡 · '+s.pts+' 分</div>'
+            + '<button class="mini-btn hs-btn" data-snap="'+s.id+'">恢复</button>'
+            + '</div>');
+        });
+        h.push('</div>');
+        if(snaps.length > 12) h.push('<div class="hint">共 '+snaps.length+' 份，只显示最近 12 份</div>');
+      }
+
+      box.innerHTML = h.join('');
+
+      var g = $('healGo'); if(g) g.onclick = heal;
+      box.querySelectorAll('button[data-snap]').forEach(function(b){
+        b.onclick = function(){ restoreSnap(b.dataset.snap); };
+      });
+    }).catch(function(e){
+      box.innerHTML = '<div class="heal-issue bad"><div class="hi-txt">自检失败：'+esc(e && e.message || e)+'</div></div>';
+    });
+  }
+
+  /* 从某份快照恢复（合并式） */
+  function restoreSnap(id){
+    snapGet(id).then(function(full){
+      if(!full || !full.state){ toastx('这份快照读不出来'); return; }
+      var sm = metrics(full.state);
+      if(!confirm('从这份快照恢复？\n\n'
+        + '快照：' + full.day + '（' + (full.kind==='daily'?'每天自动':(full.reason||'操作前')) + '）\n'
+        + '· 每日积分 ' + sm.days + ' 天\n'
+        + '· 学生卡片 ' + sm.cards + ' 张\n'
+        + '· 全班合计 ' + sm.pts + ' 分\n\n'
+        + '恢复方式：只补缺失，不删本机现有的记录。\n动手前会再留一份快照。')) return;
+
+      snapBefore('恢复快照前').then(function(){
+        var cur;
+        try{ cur = JSON.parse(JSON.stringify(state)); }catch(e){ return; }
+        var src = full.state;
+
+        /* 卡池并集 */
+        cur.cardPool = Array.isArray(cur.cardPool) ? cur.cardPool : [];
+        var seen = {}; cur.cardPool.forEach(function(c){ if(c && c.id) seen[c.id]=1; });
+        (src.cardPool||[]).forEach(function(c){
+          if(c && c.id && !seen[c.id]){ cur.cardPool.push(c); seen[c.id]=1; }
+        });
+
+        /* 卡片取大值 */
+        cur.studentCards = cur.studentCards || {};
+        var sc = src.studentCards || {};
+        Object.keys(sc).forEach(function(sid){
+          cur.studentCards[sid] = cur.studentCards[sid] || {};
+          Object.keys(sc[sid]||{}).forEach(function(cid){
+            var v = (+sc[sid][cid])||0, has = (+cur.studentCards[sid][cid])||0;
+            if(v > has) cur.studentCards[sid][cid] = v;
+          });
+        });
+        ['collection','pity'].forEach(function(f){
+          var mm = src[f] || {};
+          cur[f] = cur[f] || {};
+          Object.keys(mm).forEach(function(k){
+            var v = (+mm[k])||0;
+            if(v > ((+cur[f][k])||0)) cur[f][k] = v;
+          });
+        });
+
+        /* daily 补缺失日期 */
+        cur.daily = cur.daily || {};
+        var sd = src.daily || {};
+        Object.keys(sd).filter(isDate).forEach(function(d){
+          var r = sd[d] || {};
+          if(!Object.keys(r).length) return;
+          if(!cur.daily[d]) cur.daily[d] = JSON.parse(JSON.stringify(r));
+        });
+
+        /* 重算分数 */
+        (cur.students||[]).forEach(function(s){
+          var sum = 0, any = false;
+          Object.keys(cur.daily).forEach(function(d){
+            var r = cur.daily[d] || {};
+            if(Object.prototype.hasOwnProperty.call(r, s.id)){ sum += (+r[s.id])||0; any = true; }
+          });
+          if(any) s.score = sum;
+        });
+
+        state = cur;
+        try{
+          var js = JSON.stringify(state);
+          localStorage.setItem('class_helper_v1', js);
+          localStorage.setItem('class_helper_v1_bak', js);
+        }catch(e){}
+        try{ if(typeof window.save === 'function') window.save(); }catch(e){}
+        try{ if(window.__CLASS_PACK__ && window.__CLASS_PACK__.write) window.__CLASS_PACK__.write('restoreSnap'); }catch(e){}
+        try{ if(window.__CLASS_EXT__ && window.__CLASS_EXT__.flush) window.__CLASS_EXT__.flush(true); }catch(e){}
+        try{ if(typeof rerenderAll === 'function') rerenderAll(); }catch(e){}
+
+        var after = metrics(state);
+        toastx('✅ 已从 '+full.day+' 的快照恢复：'+after.days+' 天 · '+after.cards+' 张卡 · '+after.pts+' 分', 10000);
+        renderPanel();
+      });
+    });
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];}); }
+
+  /* ---------------- 危险操作前自动快照 ---------------- */
+  /* 挂到 window，供其他模块调用（导入、清空、换名单、改组数） */
+  window.__CLASS_HEAL_SNAP_BEFORE__ = snapBefore;
+
+  /* ---------------- 启动 ---------------- */
+  var touchTimer = null;
+  function onSave(){
+    if(touchTimer) return;
+    touchTimer = setTimeout(function(){
+      touchTimer = null;
+      try{ ensureDailySnap(); }catch(e){}
+    }, 3000);   /* 3 秒后存当天快照，避免连点 */
+  }
+  window.__CLASS_HEAL_TOUCH__ = onSave;
+
+  window.__CLASS_HEAL__ = {
+    diagnose: function(){ return Promise.all([snapList(), Promise.resolve(localSources())])
+      .then(function(r){ return diagnose(null, r[1], r[0]); }); },
+    heal: heal,
+    snapBefore: snapBefore,
+    snapNow: function(reason){ return makeSnap('before', reason||'手动'); },
+    list: snapList,
+    get: snapGet,
+    restore: restoreSnap,
+    panel: renderPanel,
+    metrics: metrics,
+    anomalies: anomalyDays,
+    sources: localSources
+  };
+
+  function boot(){
+    renderPanel();
+    setTimeout(function(){ try{ ensureDailySnap(); }catch(e){} }, 1500);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else setTimeout(boot, 400);
+})();
+
+
+
+/* ==========================================================================
+   外置数据（2026-11-18 新增 · 2026-11-18 二次升级：每天自动留一份）
+   目的：数据与程序分离。换程序（替换 html）时数据完全不受影响。
+   两种模式：
+     【文件夹模式·推荐】选一个文件夹，程序自动维护：
+          <文件夹>/班级数据.json                   ← 当前数据（每次改动覆盖）
+          <文件夹>/班级数据-2026-11-18.json       ← 每天一份（当天反复更新同一份）
+        打开文件夹就能看到一排日期文件，不用进子目录。
+     【单文件模式·兼容】只选一个 json 文件，仅保存当前数据，无每日归档。
+   浏览器实测限制：file:// 下 fetch 同目录 json 被拦（TypeError），
+        做不到零点击自动读；必须选一次，句柄存 IndexedDB（还原卡会清）。
+   ========================================================================== */
+(function(){
+  var DB='class_ext_data', KV='kv', HKEY='dataDir', HKEY_FILE='dataFile';
+  var dir=null;        // 文件夹模式
+  var fh=null;         // 单文件模式
+  var timer=null, lastSig='', busy=false, lastOk=null, lastAt=0, errTxt='';
+  var lastDailyDay='';   // 今天已归档到哪一天（避免重复建目录）
+
+  function $(id){ return document.getElementById(id); }
+  function toastx(m){ try{ if(typeof toast==='function') toast(m); }catch(e){} }
+  function esc2(s){ return String(s).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];}); }
+
+  function todayTag(){
+    var d=new Date(), p=function(n){ return ('0'+n).slice(-2); };
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+  }
+
+  function idb(){
+    return new Promise(function(res){
+      var done=false; function fin(v){ if(!done){done=true;res(v);} }
+      try{
+        var rq=indexedDB.open(DB,1);
+        rq.onupgradeneeded=function(){ try{ rq.result.createObjectStore(KV); }catch(e){} };
+        rq.onsuccess=function(){ fin(rq.result); };
+        rq.onerror=function(){ fin(null); };
+        setTimeout(function(){ fin(null); },1800);
+      }catch(e){ fin(null); }
+    });
+  }
+  function idbPut(k,v){
+    return idb().then(function(db){
+      if(!db) return false;
+      return new Promise(function(res){
+        try{
+          var tx=db.transaction(KV,'readwrite');
+          tx.objectStore(KV).put(v,k);
+          tx.oncomplete=function(){ try{db.close();}catch(e){} res(true); };
+          tx.onerror=function(){ try{db.close();}catch(e){} res(false); };
+        }catch(e){ try{db.close();}catch(_){} res(false); }
+      });
+    });
+  }
+  function idbGet(k){
+    return idb().then(function(db){
+      if(!db) return null;
+      return new Promise(function(res){
+        try{
+          var tx=db.transaction(KV,'readonly');
+          var g=tx.objectStore(KV).get(k);
+          g.onsuccess=function(){ try{db.close();}catch(e){} res(g.result||null); };
+          g.onerror=function(){ try{db.close();}catch(e){} res(null); };
+        }catch(e){ try{db.close();}catch(_){} res(null); }
+      });
+    });
+  }
+  function idbDel(k){
+    return idb().then(function(db){
+      if(!db) return;
+      return new Promise(function(res){
+        try{ var tx=db.transaction(KV,'readwrite'); tx.objectStore(KV).delete(k);
+             tx.oncomplete=function(){ try{db.close();}catch(e){} res(); };
+             tx.onerror=function(){ try{db.close();}catch(e){} res(); }; }
+        catch(e){ try{db.close();}catch(_){} res(); }
+      });
+    });
+  }
+
+  /* ---------- 水位比较（与 load() 闸门同口径）---------- */
+  function lastDay(st){ try{ var ks=Object.keys((st&&st.daily)||{}); return ks.length?ks.sort().pop():''; }catch(e){ return ''; } }
+  function dayCnt(st){ try{ var D=(st&&st.daily)||{},n=0; Object.keys(D).forEach(function(d){ n+=Object.keys(D[d]||{}).length; }); return n; }catch(e){ return 0; } }
+  function scoreSum(st){ try{ return (st.students||[]).reduce(function(a,x){ return a+(+x.score||0); },0); }catch(e){ return 0; } }
+  function newerThan(a,b){
+    if(!b) return true;
+    var ad=lastDay(a), bd=lastDay(b);
+    if(ad && (!bd || ad>bd)) return true;
+    if(bd && (!ad || bd>ad)) return false;
+    var an=dayCnt(a), bn=dayCnt(b);
+    if(an!==bn) return an>bn;
+    return scoreSum(a)>scoreSum(b);
+  }
+
+  /* ---------- 底层读写 ---------- */
+  function readFileHandle(h){
+    return h.getFile().then(function(f){
+      if(!f || f.size===0) return null;
+      return f.text();
+    }).then(function(t){
+      if(!t) return null;
+      try{
+        var o=JSON.parse(t);
+        if(o && o.students) return o;
+        if(o && o.state && o.state.students) return o.state;
+      }catch(e){}
+      return null;
+    }).catch(function(){ return null; });
+  }
+  function writeFileHandle(h, txt){
+    return h.createWritable().then(function(w){
+      return w.write(txt).then(function(){ return w.close(); });
+    });
+  }
+  function askPerm(h){
+    if(!h) return Promise.resolve(false);
+    if(!h.queryPermission) return Promise.resolve(true);
+    return h.queryPermission({mode:'readwrite'}).then(function(st){
+      if(st==='granted') return true;
+      if(!h.requestPermission) return false;
+      return h.requestPermission({mode:'readwrite'}).then(function(q){ return q==='granted'; }).catch(function(){ return false; });
+    }).catch(function(){ return false; });
+  }
+
+  /* ---------- 文件夹模式：当前 + 每天一个（都放根目录，打开文件夹就看得见） ---------- */
+  /* 2026-11-18 二次调整：每日文件不再藏进「历史\」子目录，直接放在数据文件夹里，
+     老师打开文件夹就是一排日期文件，一眼看到每天都有：
+        班级数据.json                  ← 当前（每次改动覆盖）
+        班级数据-2026-11-18.json       ← 每天一份（当天覆盖，跨天新建）
+        班级数据-2026-11-19.json
+     保留 400 天。读取时兼容第一版建过的「历史\」子目录。 */
+  var KEEP_DAYS = 400;
+
+  function dailyName(tag){ return '班级数据-'+tag+'.json'; }
+
+  function pruneDaily(){
+    /* 只删根目录里自己生成的「班级数据-YYYY-MM-DD.json」，按日期排序留最新 400 份 */
+    try{
+      if(!dir || !dir.entries) return Promise.resolve();
+      var names=[];
+      var it=dir.entries();
+      function step(){
+        return it.next().then(function(r){
+          if(r.done) return null;
+          var nm=r.value[0];
+          if(/^班级数据-\d{4}-\d{2}-\d{2}\.json$/.test(nm)) names.push(nm);
+          return step();
+        });
+      }
+      return step().then(function(){
+        names.sort();
+        var del=names.slice(0, Math.max(0, names.length-KEEP_DAYS));
+        return del.reduce(function(acc,nm){
+          return acc.then(function(){
+            return dir.removeEntry(nm).catch(function(){});
+          });
+        }, Promise.resolve());
+      }).catch(function(){});
+    }catch(e){ return Promise.resolve(); }
+  }
+
+  function writeAll(txt, st){
+    /* 写 1) 当前数据  2) 今天那份（当天覆盖，语义＝当天最终状态） */
+    var curP = dir.getFileHandle('班级数据.json',{create:true})
+      .then(function(h){ return writeFileHandle(h, txt); });
+    var dayP = dir.getFileHandle(dailyName(todayTag()),{create:true})
+      .then(function(h){ return writeFileHandle(h, txt); })
+      .then(function(){ lastDailyDay=todayTag(); return true; })
+      .catch(function(){ return false; });
+    return Promise.all([curP, dayP]).then(function(){
+      /* 每天第一次写成功时清一次旧档，不必每次扫目录 */
+      if(lastDailyDay!==todayTag()+'_pruned'){
+        lastDailyDay=todayTag()+'_pruned';
+        return pruneDaily().then(function(){ return true; });
+      }
+      return true;
+    });
+  }
+
+  /* 读当天文件：先根目录，再兼容第一版的 历史\ 子目录 */
+  function readDaily(d){
+    return d.getFileHandle(dailyName(todayTag())).then(readFileHandle).catch(function(){
+      return d.getDirectoryHandle('历史').then(function(dd){
+        return dd.getFileHandle(dailyName(todayTag()));
+      }).then(readFileHandle).catch(function(){ return null; });
+    });
+  }
+
+  /* ---------- 应用外部数据 ---------- */
+  function applyExt(st, src){
+    if(!st || !st.students) return false;
+    var cur=null;
+    try{ var raw=localStorage.getItem('class_helper_v1'); cur=raw?JSON.parse(raw):null; }catch(e){}
+    if(cur && !newerThan(st,cur)){
+      errTxt='文件里的数据不比本机新，已保留本机（'+(lastDay(cur)||'无记录')+'）';
+      return false;
+    }
+    try{
+      state=st;
+      if(typeof ensureSchedSets==='function') ensureSchedSets();
+      if(typeof ensureSeatPlans==='function') ensureSeatPlans();
+      if(typeof save==='function') save();
+      if(typeof initDate==='function') initDate();
+      if(typeof rerenderAll==='function') rerenderAll();
+      errTxt='';
+      return true;
+    }catch(e){ errTxt='应用数据失败：'+e.message; return false; }
+  }
+
+  /* ---------- 选择：优先文件夹 ---------- */
+  function pickFolder(){
+    if(!window.showDirectoryPicker){
+      return pickFile();
+    }
+    return window.showDirectoryPicker({ mode:'readwrite', id:'classDataDir', startIn:'documents' })
+      .then(function(d){
+        dir=d; fh=null;
+        return askPerm(d).then(function(ok){
+          if(!ok){ toastx('没有拿到文件夹读写权限，请重选并点「允许」'); return false; }
+          return idbPut(HKEY,d).then(function(){ return idbDel(HKEY_FILE); }).then(function(){
+            return d.getFileHandle('班级数据.json',{create:true});
+          }).then(function(h){
+            return readFileHandle(h);
+          }).then(function(st){
+            if(st){
+              var ok=applyExt(st,'pickFolder');
+              if(ok) toastx('✅ 已从「'+d.name+'/班级数据.json」读入 '+st.students.length+' 人');
+              else toastx('⚠️ '+(errTxt||'文件里没有可用数据'));
+              lastSig=JSON.stringify(state);
+              return flush(true);     /* 立刻补一份当天归档 */
+            }
+            /* 空文件夹：把当前数据写进去，并建今天那份 */
+            return flush(true).then(function(){
+              toastx('✅ 已建立数据文件夹「'+d.name+'」：班级数据.json + '+dailyName(todayTag()));
+            });
+          }).then(function(){ lastOk=true; lastAt=Date.now(); render(); return true; });
+        });
+      })
+      .catch(function(e){
+        if(e && e.name==='AbortError') return false;
+        toastx('选择文件夹失败：'+((e&&e.message)||e));
+        return false;
+      });
+  }
+  function pickFile(){
+    var opt={ types:[{ description:'班级数据', accept:{ 'application/json':['.json'] } }], multiple:false };
+    var chain = window.showOpenFilePicker
+      ? window.showOpenFilePicker(opt).then(function(a){ return a[0]; })
+          .catch(function(e){
+            if(e && e.name==='AbortError') return null;
+            return window.showSaveFilePicker
+              ? window.showSaveFilePicker({ suggestedName:'班级数据.json',
+                  types:[{ description:'班级数据', accept:{ 'application/json':['.json'] } }] })
+              : null;
+          })
+      : (window.showSaveFilePicker
+          ? window.showSaveFilePicker({ suggestedName:'班级数据.json',
+              types:[{ description:'班级数据', accept:{ 'application/json':['.json'] } }] })
+          : Promise.resolve(null));
+    return chain.then(function(h){
+      if(!h) return false;
+      return askPerm(h).then(function(ok){
+        if(!ok){ toastx('没有拿到写入权限，请重选并点「允许」'); return false; }
+        dir=null; fh=h;
+        return idbPut(HKEY_FILE,h).then(function(){ return idbDel(HKEY); }).then(function(){
+          return readFileHandle(h);
+        }).then(function(st){
+          if(st){
+            var ok2=applyExt(st,'pickFile');
+            toastx(ok2?'✅ 已从 '+(h.name||'数据文件')+' 读入数据':'⚠️ '+(errTxt||'文件里没有数据'));
+            lastSig=JSON.stringify(state);
+          }else{
+            return writeFileHandle(h, JSON.stringify(state,null,1)).then(function(){
+              lastOk=true; lastAt=Date.now();
+              toastx('✅ 已创建 '+(h.name||'数据文件')+'（单文件模式，无每日归档）');
+            });
+          }
+        }).then(function(){ render(); return true; });
+      });
+    }).catch(function(e){
+      if(e && e.name==='AbortError') return false;
+      toastx('选择文件失败：'+((e&&e.message)||e));
+      return false;
+    });
+  }
+
+  /* ---------- 节流写 ---------- */
+  function touch(js){
+    if((!dir && !fh) || !js) return;
+    if(js===lastSig) return;
+    lastSig=js;
+    if(timer) return;
+    timer=setTimeout(function(){ timer=null; flush(); }, 4000);
+  }
+  function flush(now){
+    if(!dir && !fh) return Promise.resolve(false);
+    if(busy) return Promise.resolve(false);
+    busy=true;
+    var txt;
+    try{ txt=JSON.stringify(state,null,1); }catch(e){ busy=false; return Promise.resolve(false); }
+    var target = dir || fh;
+    return askPerm(target).then(function(ok){
+      if(!ok) throw new Error('NEED_PERM');
+      if(dir){ return writeAll(txt, state); }
+      return writeFileHandle(fh, txt).then(function(){ return true; });
+    }).then(function(){
+      lastOk=true; lastAt=Date.now(); errTxt='';
+      render();
+      return true;
+    }).catch(function(e){
+      lastOk=false;
+      errTxt = (e && e.message==='NEED_PERM') ? '需要点一下恢复写入权限' : ('写入失败：'+((e&&e.message)||e));
+      render();
+      return false;
+    }).then(function(r){ busy=false; return r; });
+  }
+
+  /* ---------- 状态条 ---------- */
+  function ensureBar(){
+    var b=$('extDataBar');
+    if(b) return b;
+    b=document.createElement('div');
+    b.id='extDataBar';
+    b.style.cssText='position:fixed;left:10px;bottom:10px;z-index:130;display:flex;align-items:center;gap:8px;'
+      +'background:rgba(255,253,247,.96);border:2px solid #e3ddcf;border-radius:11px;padding:7px 10px;'
+      +'box-shadow:0 4px 14px rgba(0,0,0,.14);font:13px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;'
+      +'color:#5b5346;max-width:56vw;';
+    b.innerHTML='<span id="extTxt" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">数据未连接</span>'
+      +'<button id="extPickBtn" style="border:0;border-radius:8px;padding:6px 12px;font:600 13px/1 inherit;'
+      +'background:#f6a835;color:#fff;cursor:pointer;white-space:nowrap">选择数据文件夹</button>'
+      +'<button id="extFileBtn" title="只选单个 json（无每日归档）" style="border:0;border-radius:8px;padding:6px 10px;'
+      +'font:600 12px/1 inherit;background:#fff;color:#8a8175;border:1.5px solid #d8d1c1;cursor:pointer;white-space:nowrap">单文件</button>'
+      +'<button id="extClose" title="收起" style="border:0;background:transparent;color:#b3ab9c;cursor:pointer;font-size:15px;padding:0 2px">✕</button>';
+    document.body.appendChild(b);
+    $('extPickBtn').addEventListener('click', function(){ pickFolder(); });
+    $('extFileBtn').addEventListener('click', function(){ pickFile(); });
+    $('extClose').addEventListener('click', function(){
+      b.style.display='none';
+      try{ localStorage.setItem('extBarHidden','1'); }catch(e){}
+    });
+    return b;
+  }
+  function render(){
+    var b=ensureBar(), t=$('extTxt'), btn=$('extPickBtn'), fb=$('extFileBtn');
+    if(!b||!t) return;
+    try{ if(localStorage.getItem('extBarHidden')==='1' && !dir && !fh) b.style.display='none'; }catch(e){}
+    var bound = !!(dir || fh);
+    if(!bound){
+      t.innerHTML='⚠️ 未连接数据（数据只在本机浏览器）';
+      t.style.color='#a06a00';
+      btn.textContent='选择数据文件夹'; btn.style.background='#f6a835';
+      if(fb) fb.style.display='';
+    }else{
+      var nm = dir ? (dir.name+'/班级数据.json') : (fh.name||'数据文件');
+      var mode = dir ? '＋'+dailyName(todayTag()) : '（单文件模式）';
+      if(lastOk===false){
+        t.innerHTML='⚠️ '+esc2(errTxt||'写入失败')+' · '+esc2(nm);
+        t.style.color='#c0392b';
+        btn.textContent='恢复写入'; btn.style.background='#c0392b';
+      }else if(lastOk===true){
+        var hh=new Date(lastAt||Date.now());
+        var t2=('0'+hh.getHours()).slice(-2)+':'+('0'+hh.getMinutes()).slice(-2);
+        t.innerHTML='✅ 已存入 <b>'+esc2(nm)+'</b> '+t2+' <span style="color:#8a8175">'+esc2(mode)+'</span>';
+        t.style.color='#1f8a4c';
+        btn.textContent='换个文件夹'; btn.style.background='#6d9c7a';
+      }else{
+        t.innerHTML='📂 已连接 <b>'+esc2(nm)+'</b>，等待首次写入';
+        t.style.color='#5b5346';
+        btn.textContent='换个文件夹'; btn.style.background='#6d9c7a';
+      }
+      if(fb) fb.style.display='none';
+    }
+  }
+
+  /* ---------- 启动 ---------- */
+  function boot(){
+    render();
+    Promise.all([idbGet(HKEY), idbGet(HKEY_FILE)]).then(function(r){
+      var d=r[0], f=r[1];
+      if(d){ dir=d; return askPerm(d).then(function(ok){
+        if(!ok){ lastOk=false; errTxt='浏览器要求每天点一次恢复写入权限'; render(); return; }
+        return d.getFileHandle('班级数据.json',{create:true}).then(readFileHandle).then(function(data){
+          if(data){
+            var ap=applyExt(data,'boot');
+            if(ap){ lastOk=true; lastAt=Date.now(); toastx('📂 已从「'+d.name+'/班级数据.json」读入 '+data.students.length+' 人'); }
+          }
+          lastSig=JSON.stringify(state);
+          render();
+        });
+      }); }
+      if(f){ fh=f; return askPerm(f).then(function(ok){
+        if(!ok){ lastOk=false; errTxt='浏览器要求每天点一次恢复写入权限'; render(); return; }
+        return readFileHandle(f).then(function(data){
+          if(data){
+            var ap2=applyExt(data,'bootFile');
+            if(ap2){ lastOk=true; lastAt=Date.now(); toastx('📂 已从 '+(f.name||'数据文件')+' 读入 '+data.students.length+' 人'); }
+          }
+          lastSig=JSON.stringify(state);
+          render();
+        });
+      }); }
+      return;
+    }).catch(function(){});
+  }
+
+  /* ---------- 对外接口 ---------- */
+  window.__CLASS_EXT__={
+    pick:pickFolder, pickFile:pickFile, flush:flush, todayTag:todayTag, dailyName:dailyName, pruneDaily:pruneDaily,
+    status:function(){ return {mode:(dir?'dir':(fh?'file':null)), dirName:dir&&dir.name, fileName:fh&&fh.name,
+      lastOk:lastOk, lastAt:lastAt, err:errTxt, dailyDay:lastDailyDay}; },
+    render:render, applyExt:applyExt, newerThan:newerThan
+  };
+  window.__CLASS_EXT_TOUCH__=touch;
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,900); });
+  else setTimeout(boot,900);
+})();
+
 
 </script>
 

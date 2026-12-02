@@ -191,7 +191,10 @@ let smoke = null;
 try {
   const localOnly = process.env.CMW_SMOKE_LOCAL_ONLY === '1'
     ? ['--no-sandbox', '--allow-file-access-from-files'] : [];
-  const r = cp.spawnSync(browser, ['--headless=new', '--disable-gpu', ...localOnly,
+  // macOS + 部分 Edge 版本在 --headless=new 下会因 GPU 进程崩溃直接退出（133），
+  // 探针拿不到任何结果。用 CMW_HEADLESS_FLAG=--headless 可切回旧版无头。
+  const headless = process.env.CMW_HEADLESS_FLAG || '--headless=new';
+  const r = cp.spawnSync(browser, [headless, '--disable-gpu', ...localOnly,
     '--hide-scrollbars', '--virtual-time-budget=120000', '--window-size=' + SIZE,
     '--dump-dom', 'file://' + tmpProbe], { encoding: 'utf8', maxBuffer: 200 * 1024 * 1024, timeout: 300000 });
   const m = /<pre id="SMOKE">([\s\S]*?)<\/pre>/.exec(r.stdout || '');

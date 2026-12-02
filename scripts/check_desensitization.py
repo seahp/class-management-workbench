@@ -29,7 +29,9 @@ import sys
 TEXT_EXT = ('.md', '.html', '.htm', '.py', '.json', '.cjs', '.js', '.txt', '.yaml', '.yml', '.css')
 IMAGE_EXT = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg')
 # 本机专用文件：含真实值，本来就不该进包/入库，跳过但要报一句
-LOCAL_ONLY = ('legacy_ids.json', '_skillhub_meta.json', 'desensitization.local.json')
+LOCAL_ONLY = ('legacy_ids.json', 'desensitization.local.json')
+# 任何 *_meta.json 都是本机上传元数据（含个人路径），一律跳过
+LOCAL_ONLY_SUFFIX = ('_meta.json',)
 # base64 内嵌模板的载体（整份模板藏在里面）
 B64_ANCHOR = re.compile(r'<script id="tplb64"[^>]*>\s*([A-Za-z0-9+/=\s]+?)\s*</script>', re.S)
 PHONE = re.compile(r'(?<!\d)1[3-9]\d{9}(?!\d)')
@@ -155,7 +157,7 @@ def main():
         if ext in IMAGE_EXT:
             images.append(p)
             continue
-        if base in LOCAL_ONLY:
+        if base in LOCAL_ONLY or base.endswith(LOCAL_ONLY_SUFFIX):
             skipped.append(p)
             continue
         if not base.endswith(TEXT_EXT):
