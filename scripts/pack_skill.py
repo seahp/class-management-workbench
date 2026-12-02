@@ -64,7 +64,8 @@ DROP_BLOCKS = [('**同步仓库的两条**（本轮踩点）', '**收尾要说�
 SKIP_DIRS = {'examples', 'docs', 'screenshots', '__pycache__'}
 SKIP_FILES = {'ready-to-use-workbench.html', 'web-generator.html',
               'legacy_ids.json', 'desensitization.local.json', 'pack_skill.py',
-              'README.md', 'README.en.md'}   # README 是仓库首页，不是技能内容
+              'README.md', 'README.en.md',   # README 是仓库首页，不是技能内容
+              'LICENSE', '_icon.png'}        # 平台只收文本类型：LICENSE、图标均被拒（图标在平台上传页单独设）
 SKIP_SUFFIX = ('_meta.json',)
 SKIP_EXT = ('.bak', '.pyc', '.zip')
 
